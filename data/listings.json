@@ -1,0 +1,86 @@
+[
+  {
+    "id": "L1771991056904",
+    "farmerName": "vimal",
+    "district": "Madurai",
+    "village": "Ampalathadi",
+    "phone": "6379498151",
+    "cropType": "Paddy",
+    "quantity": 100,
+    "pricePerKg": 35,
+    "photoUrl": "/images/paddy.jpg",
+    "createdAt": "2026-02-25T03:44:16.904Z"
+  },
+  {
+    "id": "L1771990441235",
+    "farmerName": "Baladitya",
+    "district": "Madurai",
+    "village": "Ampatapatti",
+    "phone": "9585729468",
+    "cropType": "Onion",
+    "quantity": 100,
+    "pricePerKg": 300,
+    "photoUrl": "/images/onion.jpg",
+    "createdAt": "2026-02-25T03:34:01.236Z"
+  },
+  {
+    "id": "L1771944185392",
+    "farmerName": "Nithish",
+    "district": "Thoothukudi",
+    "village": "Tirunelveli",
+    "phone": "6383789696",
+    "cropType": "Cotton",
+    "quantity": 300,
+    "pricePerKg": 189,
+    "photoUrl": "/images/cotton.jpg",
+    "createdAt": "2026-02-24T14:43:05.392Z"
+  },
+  {
+    "id": "L1771939972996",
+    "farmerName": "Aathi",
+    "district": "theni",
+    "village": "periyakullam",
+    "phone": "7904740509",
+    "cropType": "Sugarcane",
+    "quantity": 50,
+    "pricePerKg": 5.4,
+    "photoUrl": "/images/sugarcane.jpg",
+    "createdAt": "2026-02-24T13:32:52.996Z"
+  },
+  {
+    "id": "L1771938728418",
+    "farmerName": "selva",
+    "district": "tuthukudi",
+    "village": "Sivendipatti",
+    "phone": "9384408827",
+    "cropType": "Banana",
+    "quantity": 100,
+    "pricePerKg": 32.9,
+    "photoUrl": "/images/banana.jpg",
+    "createdAt": "2026-02-24T13:12:08.418Z"
+  },
+  {
+    "id": "L1771938563069",
+    "farmerName": "Gokul",
+    "district": "tenkasi",
+    "village": "sundaresapuram",
+    "phone": "9489392449",
+    "cropType": "Groundnut",
+    "quantity": 50,
+    "pricePerKg": 62.2,
+    "photoUrl": "/images/groundnut.jpg",
+    "createdAt": "2026-02-24T13:09:23.069Z"
+  },
+  {
+    "id": "L1001",
+    "farmerName": "Muthu",
+    "district": "Thanjavur",
+    "village": "Kumbakonam",
+    "phone": "9876543210",
+    "cropType": "Paddy",
+    "quantity": 1200,
+    "pricePerKg": 29.7,
+    "photoUrl": "/images/paddy.jpg",
+    "createdAt": "2026-02-22T10:30:00.000Z"
+  }
+]

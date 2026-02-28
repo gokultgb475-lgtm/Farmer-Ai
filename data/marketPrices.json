@@ -1,0 +1,275 @@
+[
+  {
+    "crop": "wheat",
+    "district": "Madurai",
+    "market": "Vimal Wheat Shop",
+    "pricePerKg": 30,
+    "updatedAt": "2026-02-25"
+  },
+  {
+    "crop": "Groundnut",
+    "district": "Ariyalur",
+    "market": "Ariyalur Regulated Market",
+    "pricePerKg": 61.2,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Tomato",
+    "district": "Chengalpattu",
+    "market": "Guduvanchery Market",
+    "pricePerKg": 25.4,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Onion",
+    "district": "Chennai",
+    "market": "Koyambedu Wholesale Market",
+    "pricePerKg": 36.5,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Tomato",
+    "district": "Coimbatore",
+    "market": "Mettupalayam Market",
+    "pricePerKg": 24.2,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Cuddalore",
+    "market": "Panruti Mandi",
+    "pricePerKg": 28.1,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Mango",
+    "district": "Dharmapuri",
+    "market": "Palacode Fruit Market",
+    "pricePerKg": 84.6,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Onion",
+    "district": "Dindigul",
+    "market": "Oddanchatram Market",
+    "pricePerKg": 34.7,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Turmeric",
+    "district": "Erode",
+    "market": "Erode Turmeric Market",
+    "pricePerKg": 117.8,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Kallakurichi",
+    "market": "Kallakurichi Mandi",
+    "pricePerKg": 27.9,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Kanchipuram",
+    "market": "Uthiramerur Market",
+    "pricePerKg": 28.8,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Banana",
+    "district": "Kanniyakumari",
+    "market": "Nagercoil Market",
+    "pricePerKg": 33.1,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Drumstick",
+    "district": "Karur",
+    "market": "Karur Veg Market",
+    "pricePerKg": 56.8,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Mango",
+    "district": "Krishnagiri",
+    "market": "Krishnagiri Fruit Market",
+    "pricePerKg": 90.5,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Tomato",
+    "district": "Madurai",
+    "market": "Mattuthavani Market",
+    "pricePerKg": 26.1,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Mayiladuthurai",
+    "market": "Mayiladuthurai Mandi",
+    "pricePerKg": 28.7,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Nagapattinam",
+    "market": "Nagapattinam Rice Market",
+    "pricePerKg": 27.4,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Onion",
+    "district": "Namakkal",
+    "market": "Namakkal Market",
+    "pricePerKg": 33.6,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Avocado",
+    "district": "Nilgiris",
+    "market": "Ooty Hill Produce Market",
+    "pricePerKg": 168.4,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Cotton",
+    "district": "Perambalur",
+    "market": "Perambalur Cotton Yard",
+    "pricePerKg": 70.2,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Groundnut",
+    "district": "Pudukkottai",
+    "market": "Pudukkottai Groundnut Market",
+    "pricePerKg": 60.9,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Chilli",
+    "district": "Ramanathapuram",
+    "market": "Paramakudi Chilli Yard",
+    "pricePerKg": 132.6,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Sugarcane",
+    "district": "Ranipet",
+    "market": "Arakkonam Market",
+    "pricePerKg": 5.3,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Coconut",
+    "district": "Salem",
+    "market": "Salem Agro Market",
+    "pricePerKg": 42.2,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Cotton",
+    "district": "Sivagangai",
+    "market": "Karaikudi Market",
+    "pricePerKg": 71.3,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Banana",
+    "district": "Tenkasi",
+    "market": "Tenkasi Farmers Market",
+    "pricePerKg": 32.8,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Thanjavur",
+    "market": "Thanjavur Mandi",
+    "pricePerKg": 29.4,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Avocado",
+    "district": "Theni",
+    "market": "Cumbum Hills Market",
+    "pricePerKg": 162.5,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Cotton",
+    "district": "Thoothukudi",
+    "market": "Tuticorin Cotton Market",
+    "pricePerKg": 73.1,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Tiruchirappalli",
+    "market": "Trichy Grain Market",
+    "pricePerKg": 28.2,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Banana",
+    "district": "Tirunelveli",
+    "market": "Tirunelveli Market",
+    "pricePerKg": 31.9,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Coconut",
+    "district": "Tiruppur",
+    "market": "Udumalpet Market",
+    "pricePerKg": 44.8,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Tomato",
+    "district": "Tiruvallur",
+    "market": "Ponneri Market",
+    "pricePerKg": 25.9,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Groundnut",
+    "district": "Tiruvannamalai",
+    "market": "Tiruvannamalai Market",
+    "pricePerKg": 62,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Tiruvarur",
+    "market": "Tiruvarur Rice Market",
+    "pricePerKg": 28.9,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Onion",
+    "district": "Vellore",
+    "market": "Vellore Vegetable Market",
+    "pricePerKg": 35.1,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Groundnut",
+    "district": "Villupuram",
+    "market": "Villupuram Market",
+    "pricePerKg": 62.4,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Cotton",
+    "district": "Virudhunagar",
+    "market": "Rajapalayam Market",
+    "pricePerKg": 72.5,
+    "updatedAt": "2026-02-24"
+  },
+  {
+    "crop": "Paddy",
+    "district": "Trichy",
+    "market": "Trichy Old Mandi",
+    "pricePerKg": 27.8,
+    "updatedAt": "2026-02-24"
+  }
+]

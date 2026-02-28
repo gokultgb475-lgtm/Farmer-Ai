@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzhavar Bridge Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+  <header class="hero hero-admin">
+    <nav class="topbar container">
+      <div class="brand">
+        <p class="brand-kicker">Control Center</p>
+        <h1>Uzhavar Bridge Admin Panel</h1>
+      </div>
+      <a href="/" class="btn btn-outline" style="text-decoration:none;">Back to Website</a>
+    </nav>
+
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <p class="badge">Admin Operations</p>
+        <h2>Manage market flow, model settings, and listings from one place.</h2>
+        <p>Use this panel to moderate farmer data, update crop intelligence, and export reports.</p>
+      </div>
+
+      <aside class="hero-aside">
+        <h3>Admin quick actions</h3>
+        <ul class="hero-points">
+          <li>Unlock panel with admin key</li>
+          <li>Update AI pricing weights</li>
+          <li>Run model training with sold prices</li>
+          <li>Export all data as CSV reports</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container stack admin-stack">
+    <section class="card card-accent">
+      <h3>Admin Login</h3>
+      <form id="loginForm" class="form form-sm">
+        <input name="adminKey" placeholder="Enter admin key" required />
+        <button class="btn" type="submit">Unlock Panel</button>
+      </form>
+      <p id="loginState" class="muted"></p>
+    </section>
+
+    <section class="grid cards-3" id="statsCards"></section>
+
+    <section class="card">
+      <h3>Download CSV Reports</h3>
+      <div class="actions">
+        <button id="exportAllBtn" class="btn" type="button">Export All Data CSV</button>
+      </div>
+      <p id="exportState" class="muted"></p>
+    </section>
+
+    <section class="grid cards-2">
+      <article class="card">
+        <h3>Update AI Weights</h3>
+        <form id="aiWeightsForm" class="form">
+          <input name="marketWeight" type="number" step="0.01" placeholder="marketWeight" required />
+          <input name="nearbyWeight" type="number" step="0.01" placeholder="nearbyWeight" required />
+          <input name="trendWeight" type="number" step="0.01" placeholder="trendWeight" required />
+          <input name="demandWeight" type="number" step="0.01" placeholder="demandWeight" required />
+          <button class="btn" type="submit">Save AI Weights</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h3>Train Own AI</h3>
+        <form id="trainForm" class="form">
+          <input name="expectedPrice" type="number" step="0.1" placeholder="Expected price" required />
+          <input name="actualSoldPrice" type="number" step="0.1" placeholder="Actual sold price" required />
+          <button class="btn" type="submit">Train Model</button>
+        </form>
+        <div id="trainResult" class="result muted">Training status will appear here.</div>
+      </article>
+    </section>
+
+    <section class="grid cards-2">
+      <article class="card">
+        <h3>Add Market Price</h3>
+        <form id="marketForm" class="form">
+          <input name="crop" placeholder="Crop" required />
+          <input name="district" placeholder="District" required />
+          <input name="market" placeholder="Market" required />
+          <input name="pricePerKg" type="number" step="0.1" placeholder="Price / kg" required />
+          <button class="btn" type="submit">Add Price</button>
+        </form>
+        <div id="marketImagePreview" class="admin-image-preview"></div>
+      </article>
+
+      <article class="card">
+        <h3>Add Food Item</h3>
+        <form id="foodForm" class="form">
+          <input name="name" placeholder="Name" required />
+          <input name="type" placeholder="Type" required />
+          <input name="sourceDistrict" placeholder="Source District" required />
+          <input name="pricePerKg" type="number" step="0.1" placeholder="Price / kg" required />
+          <input name="imageUrl" placeholder="Image URL" required />
+          <button class="btn" type="submit">Add Food Item</button>
+        </form>
+        <div id="foodImagePreview" class="admin-image-preview"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h3>Live Visual Monitor</h3>
+        <span class="soft-pill">Recent crop images and market pulse</span>
+      </div>
+      <div class="grid cards-3">
+        <article class="card">
+          <h3>Latest Listings</h3>
+          <div id="listingImageStream" class="admin-visual-grid"></div>
+        </article>
+        <article class="card">
+          <h3>Latest Food Items</h3>
+          <div id="foodImageStream" class="admin-visual-grid"></div>
+        </article>
+        <article class="card">
+          <h3>Top Market Crops</h3>
+          <div id="marketImageStream" class="admin-visual-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Manage Farmers</h3>
+      <div id="farmersTable"></div>
+    </section>
+
+    <section class="card">
+      <h3>Manage Listings</h3>
+      <div id="listingsTable"></div>
+    </section>
+
+    <section class="card">
+      <h3>Manage Food Items</h3>
+      <div id="foodTable"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "FD1001",
+    "name": "Tomato",
+    "type": "Vegetable",
+    "sourceDistrict": "Coimbatore",
+    "pricePerKg": 24.9,
+    "imageUrl": "/images/tomato.jpg"
+  },
+  {
+    "id": "FD1002",
+    "name": "Onion",
+    "type": "Vegetable",
+    "sourceDistrict": "Dindigul",
+    "pricePerKg": 35.7,
+    "imageUrl": "/images/onion.jpg"
+  },
+  {
+    "id": "FD1003",
+    "name": "Brinjal",
+    "type": "Vegetable",
+    "sourceDistrict": "Salem",
+    "pricePerKg": 31,
+    "imageUrl": "/images/brinjal.jpg"
+  },
+  {
+    "id": "FD1004",
+    "name": "Drumstick",
+    "type": "Vegetable",
+    "sourceDistrict": "Karur",
+    "pricePerKg": 58.5,
+    "imageUrl": "/images/drumstick.jpg"
+  },
+  {
+    "id": "FD1005",
+    "name": "Banana",
+    "type": "Fruit",
+    "sourceDistrict": "Tirunelveli",
+    "pricePerKg": 32.9,
+    "imageUrl": "/images/banana.jpg"
+  },
+  {
+    "id": "FD1006",
+    "name": "Mango",
+    "type": "Fruit",
+    "sourceDistrict": "Krishnagiri",
+    "pricePerKg": 93.2,
+    "imageUrl": "/images/mango.jpg"
+  },
+  {
+    "id": "FD1007",
+    "name": "Guava",
+    "type": "Fruit",
+    "sourceDistrict": "Theni",
+    "pricePerKg": 68,
+    "imageUrl": "/images/guava.jpg"
+  },
+  {
+    "id": "FD1008",
+    "name": "Paddy Rice",
+    "type": "Grain",
+    "sourceDistrict": "Thanjavur",
+    "pricePerKg": 29,
+    "imageUrl": "/images/rice.jpg"
+  },
+  {
+    "id": "FD1009",
+    "name": "Groundnut",
+    "type": "Nut",
+    "sourceDistrict": "Villupuram",
+    "pricePerKg": 64.3,
+    "imageUrl": "/images/groundnut.jpg"
+  },
+  {
+    "id": "FD1010",
+    "name": "Turmeric",
+    "type": "Spice",
+    "sourceDistrict": "Erode",
+    "pricePerKg": 121.3,
+    "imageUrl": "/images/turmeric.jpg"
+  },
+  {
+    "id": "FD1011",
+    "name": "Coconut",
+    "type": "Nut",
+    "sourceDistrict": "Pollachi",
+    "pricePerKg": 44.8,
+    "imageUrl": "/images/coconut.jpg"
+  },
+  {
+    "id": "FD1012",
+    "name": "Chilli",
+    "type": "Spice",
+    "sourceDistrict": "Ramanathapuram",
+    "pricePerKg": 136.6,
+    "imageUrl": "/images/chilli.jpg"
+  },
+  {
+    "id": "FD1013",
+    "name": "Avocado",
+    "type": "Fruit",
+    "sourceDistrict": "Nilgiris",
+    "pricePerKg": 173.5,
+    "imageUrl": "/images/avocado.jpg"
+  }
+]

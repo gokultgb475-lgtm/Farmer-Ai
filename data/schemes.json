@@ -1,0 +1,38 @@
+[
+  {
+    "titleEn": "PM-KISAN Income Support",
+    "titleTa": "பிஎம்-கிசான் வருமான உதவி",
+    "typeEn": "Income Support",
+    "typeTa": "வருமான ஆதரவு",
+    "benefitEn": "Rs 6,000/year direct support to eligible farmers.",
+    "benefitTa": "தகுதியான விவசாயிகளுக்கு ஆண்டுக்கு ரூ.6,000 நேரடி உதவி.",
+    "link": "https://pmkisan.gov.in/"
+  },
+  {
+    "titleEn": "Tamil Nadu Crop Insurance",
+    "titleTa": "தமிழ்நாடு பயிர் காப்பீடு",
+    "typeEn": "Insurance",
+    "typeTa": "காப்பீடு",
+    "benefitEn": "Protection against crop loss due to natural calamities.",
+    "benefitTa": "இயற்கை அனர்த்தங்களால் விளைச்சல் இழப்புக்கு பாதுகாப்பு.",
+    "link": "https://www.tn.gov.in/scheme"
+  },
+  {
+    "titleEn": "Kisan Credit Card",
+    "titleTa": "கிசான் கிரெடிட் கார்டு",
+    "typeEn": "Loan",
+    "typeTa": "கடன்",
+    "benefitEn": "Low-interest crop loans through banks and cooperatives.",
+    "benefitTa": "வங்கிகள் மற்றும் கூட்டுறவுகள் மூலம் குறைந்த வட்டி பயிர் கடன்.",
+    "link": "https://www.rbi.org.in/"
+  },
+  {
+    "titleEn": "Micro Irrigation Subsidy",
+    "titleTa": "மைக்ரோ நீர்ப்பாசன மானியம்",
+    "typeEn": "Subsidy",
+    "typeTa": "மானியம்",
+    "benefitEn": "Subsidy support for drip and sprinkler irrigation systems.",
+    "benefitTa": "டிரிப் மற்றும் ஸ்பிரிங்க்லர் நீர்ப்பாசனத்திற்கு மானிய உதவி.",
+    "link": "https://www.tn.gov.in/department/1"
+  }
+]

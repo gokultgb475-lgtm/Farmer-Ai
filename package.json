@@ -1,0 +1,13 @@
+{
+  "name": "uzhavar-bridge",
+  "version": "1.0.0",
+  "description": "Uzhavar Bridge - direct crop marketplace for Tamil Nadu farmers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

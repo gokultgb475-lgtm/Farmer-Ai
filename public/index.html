@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzhavar Bridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home-page">
+  <header class="hero">
+    <nav class="topbar container">
+      <div class="brand">
+        <p class="brand-kicker">Tamil Nadu Farmer Network</p>
+        <h1>Uzhavar Bridge</h1>
+      </div>
+      <div class="top-actions">
+        <a href="/admin.html" class="btn btn-outline" style="text-decoration:none;">Admin</a>
+        <button id="langToggle" class="btn btn-outline" type="button">தமிழ்</button>
+      </div>
+    </nav>
+
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <p class="badge" data-i18n="badge">Direct Farm to Buyer Platform</p>
+        <h2 data-i18n="heroTitle">உழவர் தான் நாட்டின் முதுகெலும்பு</h2>
+        <p data-i18n="heroSub">Empowering Tamil Nadu farmers with fair pricing, buyer access, and real-time crop intelligence.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#listingZone">View Crop Listings</a>
+          <a class="btn btn-outline" href="#registerZone">Register Farmer</a>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <h3>What you can do here</h3>
+        <ul class="hero-points">
+          <li>Track live district and market prices</li>
+          <li>Connect farmers and buyers directly</li>
+          <li>Get AI-based selling suggestions</li>
+          <li>Post crop listings in minutes</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container stack">
+    <section class="grid cards-3" id="insightCards"></section>
+
+    <section class="card card-accent">
+      <div class="section-head">
+        <h3 data-i18n="liveDistrictTitle">Live District Prices</h3>
+        <span id="liveUpdateText" class="muted"></span>
+      </div>
+      <div id="liveDistrictCards" class="grid cards-3"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h3 data-i18n="marketTitle">Live Market Price Dashboard</h3>
+        <span class="soft-pill" data-i18n="updated">Updated today</span>
+      </div>
+      <div id="marketCards" class="grid cards-3"></div>
+      <div id="comparePanel" class="compare-panel"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h3 data-i18n="foodTitle">All Food Item Images</h3>
+      </div>
+      <div id="foodItems" class="grid cards-3"></div>
+    </section>
+
+    <section class="grid cards-2" id="registerZone">
+      <article class="card">
+        <h3 data-i18n="registerTitle">Farmer Registration</h3>
+        <form id="farmerForm" class="form">
+          <input name="name" required data-i18n-placeholder="name" placeholder="Farmer Name" />
+          <input name="village" required data-i18n-placeholder="village" placeholder="Village" />
+          <input name="district" required data-i18n-placeholder="district" placeholder="District" />
+          <input name="phone" required data-i18n-placeholder="phone" placeholder="Phone Number" />
+          <select name="cropType" required id="cropTypeSelect"></select>
+          <input name="quantity" type="number" required data-i18n-placeholder="quantity" placeholder="Quantity (kg)" />
+          <input name="expectedPrice" type="number" step="0.1" required data-i18n-placeholder="expectedPrice" placeholder="Expected Price / kg" />
+          <button class="btn" type="submit" data-i18n="saveFarmer">Save Farmer</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h3 data-i18n="aiTitle">Own AI Best Price Suggestion</h3>
+        <form id="aiForm" class="form">
+          <select name="cropType" required id="aiCropSelect"></select>
+          <input name="district" required data-i18n-placeholder="district" placeholder="District" />
+          <input name="expectedPrice" type="number" step="0.1" required data-i18n-placeholder="expectedPrice" placeholder="Expected Price / kg" />
+          <input name="quantity" type="number" required data-i18n-placeholder="quantity" placeholder="Quantity (kg)" />
+          <button class="btn" type="submit" data-i18n="getSuggestion">Get Suggestion</button>
+        </form>
+        <div id="aiResult" class="result muted" data-i18n="aiHint">Enter crop details to get recommendation.</div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3 data-i18n="listingTitle">Post Crop Listing</h3>
+      <form id="listingForm" class="form grid-2">
+        <input name="farmerName" required data-i18n-placeholder="farmerName" placeholder="Farmer Name" />
+        <input name="phone" required data-i18n-placeholder="phone" placeholder="Phone Number" />
+        <input name="village" required data-i18n-placeholder="village" placeholder="Village" />
+        <input name="district" required data-i18n-placeholder="district" placeholder="District" />
+        <select name="cropType" required id="listingCropSelect"></select>
+        <input name="quantity" type="number" required data-i18n-placeholder="quantity" placeholder="Quantity (kg)" />
+        <input name="pricePerKg" type="number" step="0.1" required data-i18n-placeholder="marketPrice" placeholder="Price / kg" />
+        <input name="photoUrl" data-i18n-placeholder="photoUrl" placeholder="Photo URL (optional)" />
+        <button class="btn full" type="submit" data-i18n="postListing">Post Listing</button>
+      </form>
+    </section>
+
+    <section class="card" id="listingZone">
+      <div class="section-head">
+        <h3 data-i18n="buyerTitle">Direct Buyer Connection</h3>
+      </div>
+      <form id="filterForm" class="filters">
+        <input name="district" data-i18n-placeholder="districtFilter" placeholder="Filter by District" />
+        <select name="cropType" id="filterCropSelect"></select>
+        <input name="minPrice" type="number" step="0.1" data-i18n-placeholder="minPrice" placeholder="Min Price" />
+        <input name="maxPrice" type="number" step="0.1" data-i18n-placeholder="maxPrice" placeholder="Max Price" />
+        <select name="sortBy" id="filterSort"></select>
+        <select name="stockLevel" id="filterStock"></select>
+        <select name="freshness" id="filterFresh"></select>
+        <button class="btn btn-outline" type="submit" data-i18n="applyFilter">Apply</button>
+        <button class="btn btn-outline" id="filterResetBtn" type="button" data-i18n="resetFilter">Reset</button>
+      </form>
+      <p id="listingSummary" class="muted listing-summary">Showing listings...</p>
+      <div id="listingCards" class="grid cards-3"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h3 data-i18n="realGalleryTitle">Real Farmer Field Moments</h3>
+        <span class="soft-pill" data-i18n="realGallerySub">Live listings with crop photos</span>
+      </div>
+      <div id="realGalleryCards" class="grid cards-3 real-gallery-grid"></div>
+    </section>
+
+    <section class="card">
+      <h3 data-i18n="schemeTitle">Government Scheme Info</h3>
+      <div id="schemes" class="grid cards-2"></div>
+    </section>
+
+    <section class="card about-card">
+      <h3 data-i18n="aboutTitle">About Me</h3>
+      <div id="aboutMeBox" class="about-box"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Uzhavar Bridge | Better farm pricing through direct connection and data.</p>
+    </div>
+  </footer>
+
+  <div id="chatbotModal" class="chatbot-modal" hidden>
+    <div class="chatbot-panel">
+      <div class="section-head">
+        <h3 id="chatbotTitle">Language Chatbot Assistant</h3>
+        <button id="chatbotClose" class="btn btn-outline" type="button">Close</button>
+      </div>
+      <p id="chatbotContext" class="listing-meta"></p>
+
+      <form id="chatbotForm" class="form">
+        <div class="grid grid-2">
+          <select id="chatbotSourceLang" name="sourceLang">
+            <option value="en">English</option>
+            <option value="ta">Tamil</option>
+            <option value="hi">Hindi</option>
+          </select>
+          <select id="chatbotTargetLang" name="targetLang">
+            <option value="ta">Tamil</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+        <textarea id="chatbotMessage" name="message" rows="4" placeholder="Type your buyer message..." required></textarea>
+        <button class="btn" type="submit">Translate with Chatbot</button>
+      </form>
+
+      <div id="chatbotResult" class="result muted">Translation will appear here.</div>
+      <div class="actions">
+        <button id="chatbotCopyBtn" class="btn" type="button">Copy Translated Text</button>
+        <a id="chatbotWhatsAppBtn" class="wa" target="_blank" href="#">Send via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="cropDetailModal" class="crop-detail-modal" hidden>
+    <div class="crop-detail-panel">
+      <div class="section-head">
+        <h3 id="cropDetailTitle">Crop Full Details</h3>
+        <button id="cropDetailClose" class="btn btn-outline" type="button">Close</button>
+      </div>
+      <div id="cropDetailBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
