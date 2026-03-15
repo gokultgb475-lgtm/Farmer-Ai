@@ -3,20 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uzhavar Bridge Admin</title>
+  <title>Uzhavar Bridge Live Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/images/uzhavar-logo.svg" />
+  <link rel="shortcut icon" href="/images/uzhavar-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="admin-page">
   <header class="hero hero-admin">
     <nav class="topbar container">
       <div class="brand">
-        <p class="brand-kicker">Control Center</p>
-        <h1>Uzhavar Bridge Admin Panel</h1>
+        <div class="brand-display">
+          <a class="brand-logo-link" href="/" aria-label="Uzhavar Bridge Home">
+            <img src="/images/uzhavar-logo.svg" alt="Uzhavar Bridge logo" class="brand-logo" />
+          </a>
+          <div class="brand-copy">
+            <p class="brand-kicker">Control Center</p>
+            <h1>Uzhavar Bridge Live Admin Panel</h1>
+            <p class="brand-tagline">
+              <span>Smart Bridge for Fair Price & Direct Buyers</span>
+              <span>நியாயமான விலை மற்றும் நேரடி வாங்குபவர்களுக்கு ஸ்மார்ட் பாலம்</span>
+            </p>
+          </div>
+        </div>
       </div>
-      <a href="/" class="btn btn-outline" style="text-decoration:none;">Back to Website</a>
+      <div class="top-actions">
+        <button class="btn btn-outline" type="button" data-back-button>Back</button>
+        <a href="/" class="btn btn-outline" style="text-decoration:none;">Home</a>
+        <a href="/farmer-auth.html" class="btn btn-outline" style="text-decoration:none;">Login</a>
+      </div>
     </nav>
 
     <div class="hero-grid container">
@@ -136,15 +153,24 @@
 
     <section class="card">
       <h3>Manage Listings</h3>
+      <div class="manage-toolbar">
+        <input id="listingSearchInput" class="manage-search-input" placeholder="Search listings (farmer, crop, district, phone...)" />
+        <span id="listingSearchMeta" class="manage-search-meta"></span>
+      </div>
       <div id="listingsTable"></div>
     </section>
 
     <section class="card">
       <h3>Manage Food Items</h3>
+      <div class="manage-toolbar">
+        <input id="foodSearchInput" class="manage-search-input" placeholder="Search food items (name, type, district...)" />
+        <span id="foodSearchMeta" class="manage-search-meta"></span>
+      </div>
       <div id="foodTable"></div>
     </section>
   </main>
 
+  <script src="ui-effects.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

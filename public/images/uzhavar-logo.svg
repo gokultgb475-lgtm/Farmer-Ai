@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Uzhavar Bridge Logo</title>
+  <desc id="desc">Stylized bridge and leaf icon representing farmer connectivity.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c5f3a"/>
+      <stop offset="100%" stop-color="#1ca35f"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4d27a"/>
+      <stop offset="100%" stop-color="#cc7b24"/>
+    </linearGradient>
+    <linearGradient id="bridge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fff9"/>
+      <stop offset="100%" stop-color="#dff5e6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="20" y="20" width="216" height="216" rx="54" fill="url(#bg)"/>
+  <circle cx="128" cy="124" r="78" fill="rgba(5, 36, 20, 0.18)"/>
+
+  <path d="M128 78c21-20 51-22 66-4-14 22-44 30-66 4z" fill="url(#leaf)"/>
+  <path d="M128 80c-4 20-14 37-28 51" fill="none" stroke="#ffd58a" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M52 164c25-32 127-32 152 0" fill="none" stroke="url(#bridge)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M84 164v-32M128 164v-42M172 164v-32" fill="none" stroke="#f2fff5" stroke-width="9" stroke-linecap="round"/>
+
+  <circle cx="84" cy="126" r="4" fill="#f2fff5"/>
+  <circle cx="128" cy="118" r="4" fill="#f2fff5"/>
+  <circle cx="172" cy="126" r="4" fill="#f2fff5"/>
+</svg>

@@ -1,29 +1,106 @@
 const crops = [
   'Paddy',
   'Rice',
+  'Wheat',
+  'Maize',
+  'Ragi',
+  'Cumbu',
+  'Thinai',
   'Tomato',
   'Onion',
+  'Potato',
   'Banana',
   'Sugarcane',
   'Cotton',
   'Groundnut',
-  'Avocado',
+  'Black Gram',
+  'Green Gram',
+  'Red Gram',
+  'Sesame',
+  'Copra',
   'Mango',
   'Guava',
+  'Papaya',
+  'Pineapple',
+  'Pomegranate',
+  'Watermelon',
+  'Grapes',
+  'Orange',
+  'Sapota',
+  'Jackfruit',
+  'Lemon',
+  'Amla',
+  'Muskmelon',
+  'Apple',
+  'Avocado',
   'Turmeric',
   'Coconut',
   'Chilli',
   'Brinjal',
-  'Drumstick'
+  'Drumstick',
+  'Carrot',
+  'Cabbage',
+  'Cauliflower',
+  'Ladies Finger',
+  'Beans',
+  'Bottle Gourd',
+  'Radish',
+  'Bitter Gourd',
+  'Snake Gourd',
+  'Cucumber',
+  'Beetroot',
+  'Pumpkin',
+  'Capsicum'
+];
+
+const tamilNaduDistricts = [
+  'Ariyalur',
+  'Chengalpattu',
+  'Chennai',
+  'Coimbatore',
+  'Cuddalore',
+  'Dharmapuri',
+  'Dindigul',
+  'Erode',
+  'Kallakurichi',
+  'Kanchipuram',
+  'Kanyakumari',
+  'Karur',
+  'Krishnagiri',
+  'Madurai',
+  'Mayiladuthurai',
+  'Nagapattinam',
+  'Namakkal',
+  'Nilgiris',
+  'Perambalur',
+  'Pudukkottai',
+  'Ramanathapuram',
+  'Ranipet',
+  'Salem',
+  'Sivaganga',
+  'Tenkasi',
+  'Thanjavur',
+  'Theni',
+  'Thoothukudi',
+  'Tiruchirappalli',
+  'Tirunelveli',
+  'Tirupathur',
+  'Tiruppur',
+  'Tiruvallur',
+  'Tiruvannamalai',
+  'Tiruvarur',
+  'Vellore',
+  'Viluppuram',
+  'Virudhunagar'
 ];
 
 const i18n = {
   en: {
-    badge: 'Direct Farm to Buyer Platform',
-    heroTitle: 'உழவர் தான் நாட்டின் முதுகெலும்பு',
-    heroSub: 'Empowering Tamil Nadu farmers with fair pricing, buyer access, and real-time crop intelligence.',
-    marketTitle: 'Live Market Price Dashboard',
-    liveDistrictTitle: 'Live District Prices',
+    badge: 'Verified Live Mandi Intelligence',
+    heroTitle: 'Professional Market Intelligence For Every Farmer',
+    heroSub: 'Real Tamil Nadu mandi prices, direct buyer access, and AI decision support built for farmer growth.',
+    marketTitle: 'Verified Live Market Board',
+    liveDistrictTitle: 'District Live Price Pulse',
     updated: 'Updated today',
     foodTitle: 'All Food Item Images',
     registerTitle: 'Farmer Registration',
@@ -57,15 +134,17 @@ const i18n = {
     minPrice: 'Min Price',
     maxPrice: 'Max Price',
     resetFilter: 'Reset',
+    tnLiveTitle: 'Official Tamil Nadu Live Crop, Vegetable & Fruit Prices',
+    tnLiveSearch: 'Search crop, vegetable, fruit, district, city',
     realGalleryTitle: 'Real Farmer Field Moments',
     realGallerySub: 'Live listings with crop photos'
   },
   ta: {
-    badge: 'விவசாயியிடமிருந்து நேரடி விற்பனை',
-    heroTitle: 'உழவர் தான் நாட்டின் முதுகெலும்பு',
-    heroSub: 'நியாயமான விலை, நேரடி வாங்குபவர் இணைப்பு மற்றும் சந்தை தகவலுடன் தமிழ்நாடு விவசாயிகளை வலுப்படுத்துகிறது.',
-    marketTitle: 'நேரடி சந்தை விலை பலகை',
-    liveDistrictTitle: 'நேரடி மாவட்ட விலைகள்',
+    badge: 'சரிபார்க்கப்பட்ட நேரடி மண்டி தகவல்',
+    heroTitle: 'ஒவ்வொரு விவசாயிக்கும் தொழில்முறை சந்தை நுண்ணறிவு',
+    heroSub: 'தமிழ்நாடு விவசாயிகளுக்காக உண்மையான நேரடி சந்தை விலை, நேரடி வாங்குபவர் இணைப்பு, மற்றும் ஏ.ஐ ஆதரவு.',
+    marketTitle: 'சரிபார்க்கப்பட்ட நேரடி சந்தை பலகை',
+    liveDistrictTitle: 'மாவட்ட நேரடி விலை நிலை',
     updated: 'இன்று புதுப்பிக்கப்பட்டது',
     foodTitle: 'அனைத்து உணவு பொருட்களின் படங்கள்',
     registerTitle: 'விவசாயி பதிவு',
@@ -99,6 +178,8 @@ const i18n = {
     minPrice: 'குறைந்த விலை',
     maxPrice: 'அதிக விலை',
     resetFilter: 'மீளமை',
+    tnLiveTitle: 'அதிகாரப்பூர்வ தமிழ்நாடு நேரடி பயிர், காய்கறி மற்றும் பழ விலைகள்',
+    tnLiveSearch: 'பயிர், காய்கறி, பழம், மாவட்டம், நகரம் தேடவும்',
     realGalleryTitle: 'விவசாய நில நிஜ காட்சிகள்',
     realGallerySub: 'படங்களுடன் நேரடி பட்டியல்கள்'
   }
@@ -113,7 +194,22 @@ let aboutData = null;
 let activeChatListing = null;
 let translatedChatMessage = '';
 let revealObserver = null;
+let revealAnimationFrame = 0;
+const revealQueue = new Set();
+const revealTargetsSelector = '.card, .market-card, .listing-card, .scheme-card, .mini, .gallery-card';
+const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 let activeCropDetail = null;
+let tnLiveData = {
+  generatedAt: '',
+  totalRecords: 0,
+  returnedRecords: 0,
+  totalDistricts: tamilNaduDistricts.length,
+  totalItems: 0,
+  categories: [],
+  districts: [],
+  records: []
+};
+let tnLiveSearchDebounce = 0;
 
 const marketCards = document.getElementById('marketCards');
 const liveDistrictCards = document.getElementById('liveDistrictCards');
@@ -140,20 +236,157 @@ const chatbotWhatsAppBtn = document.getElementById('chatbotWhatsAppBtn');
 const filterSort = document.getElementById('filterSort');
 const filterStock = document.getElementById('filterStock');
 const filterFresh = document.getElementById('filterFresh');
+const filterDistrictInputEl = document.getElementById('filterDistrictInput');
+const filterForm = document.getElementById('filterForm');
 const filterResetBtn = document.getElementById('filterResetBtn');
 const listingSummary = document.getElementById('listingSummary');
 const realGalleryCards = document.getElementById('realGalleryCards');
+const tnLiveFilterForm = document.getElementById('tnLiveFilterForm');
+const tnLiveSearchInput = document.getElementById('tnLiveSearch');
+const tnLiveCategorySelect = document.getElementById('tnLiveCategory');
+const tnLiveDistrictSelect = document.getElementById('tnLiveDistrict');
+const tnLiveResetBtn = document.getElementById('tnLiveResetBtn');
+const tnLiveRows = document.getElementById('tnLiveRows');
+const tnLiveSummary = document.getElementById('tnLiveSummary');
+const tnLiveMeta = document.getElementById('tnLiveMeta');
 const cropDetailModal = document.getElementById('cropDetailModal');
 const cropDetailClose = document.getElementById('cropDetailClose');
 const cropDetailTitle = document.getElementById('cropDetailTitle');
 const cropDetailBody = document.getElementById('cropDetailBody');
 
+document.addEventListener('error', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLImageElement)) return;
+  if (target.dataset.fallbackApplied === '1') return;
+  target.dataset.fallbackApplied = '1';
+  target.src = '/images/default.jpg';
+}, true);
+const farmerForm = document.getElementById('farmerForm');
+const listingForm = document.getElementById('listingForm');
+const aiForm = document.getElementById('aiForm');
+const backButtons = document.querySelectorAll('[data-back-button]');
+const farmerAuthLink = document.getElementById('farmerAuthLink');
+const farmerRegisterLink = document.getElementById('farmerRegisterLink');
+const farmerLogoutBtn = document.getElementById('farmerLogoutBtn');
+const AUTH_TOKEN_KEY = 'uzhavar_farmer_token';
+const AUTH_USER_KEY = 'uzhavar_farmer_user';
+
+function backOrHome() {
+  if (window.history.length > 1) {
+    window.history.back();
+    return;
+  }
+  window.location.href = '/';
+}
+
+function readAuthToken() {
+  return localStorage.getItem(AUTH_TOKEN_KEY) || '';
+}
+
+function clearAuthSession() {
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+  localStorage.removeItem(AUTH_USER_KEY);
+}
+
+function setLoggedOutNav() {
+  if (farmerAuthLink) {
+    farmerAuthLink.textContent = 'Login';
+    farmerAuthLink.href = '/farmer-auth.html?mode=login';
+    farmerAuthLink.hidden = false;
+  }
+  if (farmerRegisterLink) farmerRegisterLink.hidden = false;
+  if (farmerLogoutBtn) farmerLogoutBtn.hidden = true;
+}
+
+function setLoggedInNav() {
+  if (farmerAuthLink) {
+    farmerAuthLink.textContent = 'Login';
+    farmerAuthLink.href = '/farmer-auth.html?mode=login';
+    farmerAuthLink.hidden = true;
+  }
+  if (farmerRegisterLink) farmerRegisterLink.hidden = true;
+  if (farmerLogoutBtn) farmerLogoutBtn.hidden = false;
+}
+
+function loginRedirectUrl() {
+  return `/farmer-auth.html?mode=login&redirect=${encodeURIComponent('/')}`;
+}
+
+async function ensureDashboardAccess() {
+  const token = readAuthToken();
+  if (!token) {
+    setLoggedOutNav();
+    window.location.replace(loginRedirectUrl());
+    return false;
+  }
+
+  try {
+    const response = await fetch('/api/auth/me', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!response.ok) throw new Error('invalid session');
+    await response.json();
+    setLoggedInNav();
+    return true;
+  } catch {
+    clearAuthSession();
+    setLoggedOutNav();
+    window.location.replace(loginRedirectUrl());
+    return false;
+  }
+}
+
 function setCropOptions(selectId, allowAll = false) {
   const select = document.getElementById(selectId);
+  if (!select) return;
   const allLabel = lang === 'ta' ? 'அனைத்து பயிர்கள்' : 'All Crops';
   const options = allowAll ? [`<option value="">${allLabel}</option>`] : [];
   crops.forEach((crop) => options.push(`<option value="${crop}">${crop}</option>`));
   select.innerHTML = options.join('');
+}
+
+function setDistrictOptions(
+  inputId = 'filterDistrictInput',
+  datalistId = 'filterDistrictOptions',
+  searchTerm = ''
+) {
+  const input = document.getElementById(inputId);
+  const datalist = document.getElementById(datalistId);
+  const countHint = document.getElementById('districtCountHint');
+  if (!input || !datalist) return;
+
+  const currentValue = String(input.value || '').trim();
+  const districtMap = new Map();
+  [
+    ...tamilNaduDistricts,
+    ...listingData
+      .map((row) => String(row?.district || '').trim())
+      .filter(Boolean)
+  ].forEach((districtName) => {
+    const key = normalizeText(districtName);
+    if (!key || districtMap.has(key)) return;
+    districtMap.set(key, districtName);
+  });
+
+  const allDistricts = Array.from(districtMap.values())
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+
+  const normalizedTerm = normalizeText(searchTerm);
+  const visibleDistricts = normalizedTerm
+    ? allDistricts.filter((district) => normalizeText(district).includes(normalizedTerm))
+    : allDistricts;
+
+  datalist.innerHTML = visibleDistricts
+    .map((district) => `<option value="${district}"></option>`)
+    .join('');
+
+  input.value = currentValue;
+
+  if (countHint) {
+    countHint.textContent = lang === 'ta'
+      ? `தமிழ்நாடு மாவட்டங்கள்: ${allDistricts.length}`
+      : `Tamil Nadu districts: ${allDistricts.length}`;
+  }
 }
 
 function setAdvancedFilterOptions() {
@@ -180,12 +413,171 @@ function setAdvancedFilterOptions() {
   ].join('');
 }
 
+function readTamilNaduLiveFilters() {
+  return {
+    q: String(tnLiveSearchInput?.value || '').trim(),
+    category: String(tnLiveCategorySelect?.value || '').trim(),
+    district: String(tnLiveDistrictSelect?.value || '').trim()
+  };
+}
+
+function setTamilNaduLiveCategoryOptions(categories = []) {
+  if (!tnLiveCategorySelect) return;
+  const selected = String(tnLiveCategorySelect.value || '').trim();
+  const seen = new Set();
+  const unique = categories
+    .map((value) => String(value || '').trim())
+    .filter((value) => {
+      if (!value) return false;
+      const key = normalizeText(value);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  const allLabel = lang === 'ta' ? 'அனைத்து வகைகள்' : 'All Categories';
+  tnLiveCategorySelect.innerHTML = [
+    `<option value="">${allLabel}</option>`,
+    ...unique.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`)
+  ].join('');
+  tnLiveCategorySelect.value = unique.some((item) => normalizeText(item) === normalizeText(selected))
+    ? selected
+    : '';
+}
+
+function setTamilNaduLiveDistrictOptions(districts = []) {
+  if (!tnLiveDistrictSelect) return;
+  const selected = String(tnLiveDistrictSelect.value || '').trim();
+  const districtMap = new Map();
+  [...tamilNaduDistricts, ...districts]
+    .map((value) => String(value || '').trim())
+    .filter(Boolean)
+    .forEach((district) => {
+      const key = normalizeText(district);
+      if (!districtMap.has(key)) districtMap.set(key, district);
+    });
+
+  const options = Array.from(districtMap.values())
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  const allLabel = lang === 'ta' ? 'அனைத்து மாவட்டங்கள்' : 'All Districts';
+
+  tnLiveDistrictSelect.innerHTML = [
+    `<option value="">${allLabel}</option>`,
+    ...options.map((district) => `<option value="${escapeHtml(district)}">${escapeHtml(district)}</option>`)
+  ].join('');
+  tnLiveDistrictSelect.value = options.some((item) => normalizeText(item) === normalizeText(selected))
+    ? selected
+    : '';
+}
+
+function buildTamilNaduLivePriceUrl(filters = {}) {
+  const query = new URLSearchParams();
+  if (filters.q) query.set('q', filters.q);
+  if (filters.category) query.set('category', filters.category);
+  if (filters.district) query.set('district', filters.district);
+  query.set('limit', '6000');
+  return `/api/live-tn-prices?${query.toString()}`;
+}
+
+function formatChangePercent(value) {
+  const change = Number(value);
+  if (!Number.isFinite(change)) {
+    return {
+      text: '0.00%',
+      cssClass: 'tn-live-change tn-live-change-flat'
+    };
+  }
+
+  const direction = change > 0 ? '+' : '';
+  const cssClass = change > 0
+    ? 'tn-live-change tn-live-change-up'
+    : change < 0
+      ? 'tn-live-change tn-live-change-down'
+      : 'tn-live-change tn-live-change-flat';
+
+  return {
+    text: `${direction}${change.toFixed(2)}%`,
+    cssClass
+  };
+}
+
+function renderTamilNaduLivePrices(payload = tnLiveData) {
+  if (!tnLiveRows || !tnLiveSummary || !tnLiveMeta) return;
+  const records = Array.isArray(payload?.records) ? payload.records : [];
+  const sourceLabel = payload.isRealData
+    ? phrase('Source: AGMARKNET (Official data.gov.in)', 'மூலம்: AGMARKNET (அதிகாரப்பூர்வ data.gov.in)')
+    : phrase('Source: Fallback data (configure DATA_GOV_API_KEY)', 'மூலம்: மாற்று தரவு (DATA_GOV_API_KEY சேர்க்கவும்)');
+  const warningText = payload.warning ? ` | ${payload.warning}` : '';
+
+  if (!records.length) {
+    tnLiveRows.innerHTML = `<tr><td colspan="9" class="muted">${lang === 'ta' ? 'நேரடி விலை தரவு இல்லை.' : 'No Tamil Nadu live price data found.'}</td></tr>`;
+    tnLiveSummary.textContent = lang === 'ta'
+      ? 'தேடலுக்கு பொருந்தும் விலை தரவு இல்லை.'
+      : 'No price rows match your filters.';
+    tnLiveMeta.textContent = `${sourceLabel}${warningText}`;
+    return;
+  }
+
+  const locale = lang === 'ta' ? 'ta-IN' : 'en-IN';
+  const updatedText = payload.generatedAt
+    ? new Date(payload.generatedAt).toLocaleTimeString(locale, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    })
+    : '-';
+
+  tnLiveMeta.textContent = lang === 'ta'
+    ? `நேரம்: ${updatedText} | ${sourceLabel}${warningText}`
+    : `Live: ${updatedText} | ${sourceLabel}${warningText}`;
+  tnLiveSummary.textContent = lang === 'ta'
+    ? `காண்பிப்பு: ${payload.returnedRecords} / ${payload.totalRecords} | மாவட்டங்கள்: ${payload.totalDistricts} | பொருட்கள்: ${payload.totalItems}`
+    : `Showing ${payload.returnedRecords} / ${payload.totalRecords} rows | Districts: ${payload.totalDistricts} | Items: ${payload.totalItems}`;
+
+  tnLiveRows.innerHTML = records.map((row) => {
+    const changeInfo = formatChangePercent(row.changePct);
+    const updated = row.updatedAt
+      ? new Date(row.updatedAt).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      : '-';
+
+    return `
+      <tr>
+        <td><strong>${escapeHtml(row.crop)}</strong></td>
+        <td>${escapeHtml(row.category)}</td>
+        <td>${escapeHtml(row.district)}</td>
+        <td>${escapeHtml(row.city)}</td>
+        <td>${escapeHtml(row.market)}</td>
+        <td><strong>${fmt(row.pricePerKg)}</strong></td>
+        <td>${fmt(row.lowPrice)} - ${fmt(row.highPrice)}</td>
+        <td><span class="${changeInfo.cssClass}">${changeInfo.text}</span></td>
+        <td>${updated}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function loadTamilNaduLivePrices(filters = readTamilNaduLiveFilters()) {
+  if (!tnLiveRows) return;
+  const payload = await fetchJson(buildTamilNaduLivePriceUrl(filters));
+  tnLiveData = payload;
+  setTamilNaduLiveCategoryOptions(payload.categories || []);
+  setTamilNaduLiveDistrictOptions(payload.districts || []);
+  if (tnLiveSearchInput) tnLiveSearchInput.value = filters.q || '';
+  if (tnLiveCategorySelect) tnLiveCategorySelect.value = filters.category || '';
+  if (tnLiveDistrictSelect) tnLiveDistrictSelect.value = filters.district || '';
+  renderTamilNaduLivePrices(payload);
+}
+
 function applyTranslations() {
   const filterState = {
+    district: document.getElementById('filterDistrictInput')?.value || '',
     cropType: document.getElementById('filterCropSelect')?.value || '',
     sortBy: filterSort?.value || 'newest',
     stockLevel: filterStock?.value || '',
-    freshness: filterFresh?.value || ''
+    freshness: filterFresh?.value || '',
+    liveSearch: tnLiveSearchInput?.value || '',
+    liveCategory: tnLiveCategorySelect?.value || '',
+    liveDistrict: tnLiveDistrictSelect?.value || ''
   };
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -207,14 +599,23 @@ function applyTranslations() {
   setCropOptions('cropTypeSelect');
   setCropOptions('aiCropSelect');
   setCropOptions('listingCropSelect');
+  setDistrictOptions('filterDistrictInput', 'filterDistrictOptions');
   setCropOptions('filterCropSelect', true);
   setAdvancedFilterOptions();
+  setTamilNaduLiveCategoryOptions(tnLiveData.categories || []);
+  setTamilNaduLiveDistrictOptions(tnLiveData.districts || []);
 
+  const filterDistrictInput = document.getElementById('filterDistrictInput');
+  if (filterDistrictInput) filterDistrictInput.value = filterState.district;
   const filterCropSelect = document.getElementById('filterCropSelect');
   if (filterCropSelect) filterCropSelect.value = filterState.cropType;
   if (filterSort) filterSort.value = filterState.sortBy;
   if (filterStock) filterStock.value = filterState.stockLevel;
   if (filterFresh) filterFresh.value = filterState.freshness;
+  if (tnLiveSearchInput) tnLiveSearchInput.value = filterState.liveSearch;
+  if (tnLiveCategorySelect) tnLiveCategorySelect.value = filterState.liveCategory;
+  if (tnLiveDistrictSelect) tnLiveDistrictSelect.value = filterState.liveDistrict;
+  renderTamilNaduLivePrices(tnLiveData);
   if (activeCropDetail && cropDetailModal && !cropDetailModal.hidden) renderCropDetail(activeCropDetail);
 }
 
@@ -240,38 +641,58 @@ function recencyLabel(dateValue) {
   return lang === 'ta' ? `${days} நாட்களுக்கு முன்` : `${days} days ago`;
 }
 
-function setupRevealAnimations() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function setupRevealAnimations(root = document) {
+  if (reducedMotionPreference.matches) return;
 
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
-    );
+  if (root && (root === document || root instanceof Element)) {
+    revealQueue.add(root);
   }
 
-  const targets = document.querySelectorAll(
-    '.card, .market-card, .listing-card, .scheme-card, .mini, .gallery-card'
-  );
+  if (revealAnimationFrame) return;
 
-  targets.forEach((el, index) => {
-    if (el.classList.contains('is-visible')) return;
-    if (!el.classList.contains('reveal-target')) {
-      el.classList.add('reveal-target');
-      el.style.setProperty('--stagger', `${(index % 8) * 50}ms`);
+  revealAnimationFrame = window.requestAnimationFrame(() => {
+    revealAnimationFrame = 0;
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            entry.target.addEventListener('transitionend', () => {
+              entry.target.classList.add('reveal-complete');
+              entry.target.style.removeProperty('--stagger');
+            }, { once: true });
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -10% 0px' }
+      );
     }
-    revealObserver.observe(el);
+
+    const roots = revealQueue.size ? Array.from(revealQueue) : [document];
+    revealQueue.clear();
+
+    roots.forEach((scopeRoot) => {
+      const targets = scopeRoot.querySelectorAll(revealTargetsSelector);
+      let staggerIndex = 0;
+
+      targets.forEach((el) => {
+        if (el.dataset.revealReady === '1' || el.classList.contains('is-visible')) return;
+        el.dataset.revealReady = '1';
+        el.classList.add('reveal-target');
+        el.style.setProperty('--stagger', `${Math.min(staggerIndex, 6) * 36}ms`);
+        staggerIndex += 1;
+        revealObserver.observe(el);
+      });
+    });
   });
 }
 
 function imageForName(name) {
-  const key = String(name || '').toLowerCase().replace(/\s+/g, '');
+  const rawName = String(name || '').trim();
+  if (!rawName) return '/images/default.jpg';
+  const key = rawName.toLowerCase().replace(/[^a-z]/g, '');
   const map = {
     paddy: '/images/paddy.jpg',
     rice: '/images/rice.jpg',
@@ -291,11 +712,38 @@ function imageForName(name) {
     brinjal: '/images/brinjal.jpg',
     drumstick: '/images/drumstick.jpg'
   };
-  return map[key] || '/images/default.jpg';
+  if (map[key]) return map[key];
+  if (key.includes('rice')) return '/images/rice.jpg';
+  if (key.includes('paddy')) return '/images/paddy.jpg';
+  if (key.includes('coconut') || key.includes('copra')) return '/images/coconut.jpg';
+  if (key.includes('chilli') || key.includes('chili')) return '/images/chilli.jpg';
+  if (key.includes('groundnut') || key.includes('peanut')) return '/images/groundnut.jpg';
+  if (key.includes('drumstick') || key.includes('moringa')) return '/images/drumstick.jpg';
+  if (key.includes('banana') || key.includes('plantain')) return '/images/banana.jpg';
+  if (key.includes('mango')) return '/images/mango.jpg';
+  if (key.includes('guava')) return '/images/guava.jpg';
+  return `/api/media/crop-image?name=${encodeURIComponent(rawName)}`;
+}
+
+function districtImageForName(district, city = '') {
+  const districtName = String(district || '').trim();
+  const cityName = String(city || '').trim();
+  if (!districtName && !cityName) return '/images/default.jpg';
+  const params = new URLSearchParams();
+  if (districtName) params.set('district', districtName);
+  if (cityName) params.set('city', cityName);
+  return `/api/media/district-image?${params.toString()}`;
 }
 
 function validImageUrl(url) {
-  return typeof url === 'string' && (url.startsWith('/images/') || /\.(png|jpg|jpeg|webp|svg)(\?.*)?$/i.test(url));
+  return typeof url === 'string' && (
+    url.startsWith('https://') ||
+    url.startsWith('http://') ||
+    /^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(url) ||
+    url.startsWith('/images/') ||
+    url.startsWith('/api/media/') ||
+    /\.(png|jpg|jpeg|webp|svg)(\?.*)?$/i.test(url)
+  );
 }
 
 function escapeHtml(value) {
@@ -509,7 +957,16 @@ function renderCropDetail(payload) {
 
   cropDetailBody.innerHTML = `
     <div class="detail-hero">
-      <img src="${escapeHtml(payload.image)}" alt="${escapeHtml(payload.crop || 'Crop')}" class="detail-image" />
+      <img
+        src="${escapeHtml(payload.image)}"
+        alt="${escapeHtml(payload.crop || 'Crop')}"
+        class="detail-image"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        width="480"
+        height="320"
+      />
       <div>
         <h4 class="detail-name">${escapeHtml(payload.crop || phrase('Crop', 'பயிர்'))}</h4>
         <p class="detail-sub">${escapeHtml(payload.district || phrase('District not set', 'மாவட்டம் இல்லை'))}</p>
@@ -547,7 +1004,7 @@ function onCardClickOpenDetails(event) {
 function renderMarket(prices) {
   if (!prices.length) {
     marketCards.innerHTML = '<p class="muted">No market data.</p>';
-    setupRevealAnimations();
+    setupRevealAnimations(marketCards);
     return;
   }
   const best = Math.max(...prices.map((p) => Number(p.pricePerKg)));
@@ -563,7 +1020,16 @@ function renderMarket(prices) {
       data-date="${escapeHtml(p.updatedAt || '')}"
       data-image="${escapeHtml(imageForName(p.crop))}"
     >
-      <img src="${imageForName(p.crop)}" alt="${p.crop}" class="card-image" />
+      <img
+        src="${imageForName(p.crop)}"
+        alt="${p.crop}"
+        class="card-image"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        width="640"
+        height="400"
+      />
       <div class="tag">${p.crop}</div>
       <h4>${p.market}</h4>
       <p class="listing-meta">${p.district}</p>
@@ -571,14 +1037,13 @@ function renderMarket(prices) {
       ${p.pricePerKg === best ? `<p class="muted">${lang === 'ta' ? 'சிறந்த விலை' : 'Best selling price'}</p>` : ''}
     </article>
   `).join('');
-  setupRevealAnimations();
+  setupRevealAnimations(marketCards);
 }
 
 function renderLiveDistrictPrices(payload) {
   if (!payload || !Array.isArray(payload.districts) || payload.districts.length === 0) {
     liveDistrictCards.innerHTML = `<p class="muted">${lang === 'ta' ? 'மாவட்ட விலை தரவு இல்லை' : 'No district price data available.'}</p>`;
     liveUpdateText.textContent = '';
-    setupRevealAnimations();
     return;
   }
 
@@ -593,33 +1058,90 @@ function renderLiveDistrictPrices(payload) {
       : `${payload.totalDistricts} districts | Live: ${timeText}`;
 
   liveDistrictCards.innerHTML = payload.districts.slice(0, 18).map((row) => `
-    <article
-      class="market-card clickable-crop-card"
-      data-card-source="district"
-      data-crop="${escapeHtml(row.bestCrop)}"
-      data-district="${escapeHtml(row.district)}"
-      data-market="${escapeHtml(row.market)}"
-      data-price="${Number(row.bestPrice)}"
-      data-average-price="${Number(row.averagePrice)}"
-      data-records="${Number(row.records || 0)}"
-      data-date="${escapeHtml(row.updatedAt || '')}"
-      data-image="${escapeHtml(imageForName(row.bestCrop))}"
-    >
-      <img src="${imageForName(row.bestCrop)}" alt="${row.bestCrop}" class="card-image" />
-      <div class="tag">${row.district}</div>
-      <h4>${row.bestCrop}</h4>
-      <p class="listing-meta">${row.market}</p>
-      <strong>${fmt(row.bestPrice)}</strong>
-      <p class="muted">${lang === 'ta' ? 'சராசரி' : 'Average'}: ${fmt(row.averagePrice)}</p>
-    </article>
+    <div class="swiper-slide">
+      <article
+        class="food-slide-card clickable-crop-card"
+        data-card-source="district"
+        data-crop="${escapeHtml(row.bestCrop)}"
+        data-district="${escapeHtml(row.district)}"
+        data-market="${escapeHtml(row.market)}"
+        data-price="${Number(row.bestPrice)}"
+        data-average-price="${Number(row.averagePrice)}"
+        data-records="${Number(row.records || 0)}"
+        data-date="${escapeHtml(row.updatedAt || '')}"
+        data-image="${escapeHtml(districtImageForName(row.district, row.city))}"
+      >
+        <div class="food-slide-img-wrap">
+          <img
+            src="${districtImageForName(row.district, row.city)}"
+            alt="${row.district}"
+            class="food-slide-img"
+            loading="lazy"
+            decoding="async"
+            width="640"
+            height="400"
+          />
+        </div>
+        <div class="food-slide-body">
+          <div class="tag" style="margin-bottom:0.35rem">${row.district}</div>
+          <h4 class="food-slide-name">${row.bestCrop}</h4>
+          <p class="food-slide-meta">${row.market}</p>
+          <span class="food-slide-price">${fmt(row.bestPrice)}</span>
+          <p class="food-slide-meta" style="margin-top:0.25rem">${lang === 'ta' ? 'சராசரி' : 'Avg'}: ${fmt(row.averagePrice)}</p>
+        </div>
+      </article>
+    </div>
   `).join('');
-  setupRevealAnimations();
+
+  if (window._districtSwiper) {
+    window._districtSwiper.destroy(true, true);
+    window._districtSwiper = null;
+  }
+
+  if (payload.districts.length) {
+    window._districtSwiper = new Swiper('.district-carousel', {
+      slidesPerView: 5,
+      spaceBetween: 24,
+      loop: true,
+      speed: 5000,
+      autoplay: {
+        delay: 0,
+        disableOnInteraction: false,
+        reverseDirection: false
+      },
+      freeMode: {
+        enabled: true,
+        momentum: false
+      },
+      grabCursor: true,
+      allowTouchMove: true,
+      breakpoints: {
+        0:    { slidesPerView: 1.5, spaceBetween: 12 },
+        640:  { slidesPerView: 3, spaceBetween: 16 },
+        1024: { slidesPerView: 5, spaceBetween: 24 }
+      }
+    });
+
+    const carouselEl = document.querySelector('.district-carousel');
+    if (carouselEl) {
+      carouselEl.addEventListener('mouseenter', () => {
+        if (window._districtSwiper && window._districtSwiper.autoplay) {
+          window._districtSwiper.autoplay.stop();
+        }
+      });
+      carouselEl.addEventListener('mouseleave', () => {
+        if (window._districtSwiper && window._districtSwiper.autoplay) {
+          window._districtSwiper.autoplay.start();
+        }
+      });
+    }
+  }
 }
 
 function renderCompare() {
   if (!farmersData.length || !marketData.length) {
     comparePanel.innerHTML = `<span class="muted">${lang === 'ta' ? 'விவசாயி-சந்தை ஒப்பீடு கிடைக்கவில்லை.' : 'Farmer-market comparison not available yet.'}</span>`;
-    setupRevealAnimations();
+    setupRevealAnimations(comparePanel);
     return;
   }
 
@@ -635,28 +1157,84 @@ function renderCompare() {
   });
 
   comparePanel.innerHTML = `<strong>${lang === 'ta' ? 'விவசாயி விலை vs சந்தை விலை' : 'Farmer Price vs Market Price'}</strong>${rows.join('')}`;
-  setupRevealAnimations();
+  setupRevealAnimations(comparePanel);
 }
 
 function renderFoodItems(items) {
   foodItemsBox.innerHTML = items.map((item) => `
-    <article
-      class="listing-card clickable-crop-card"
-      data-card-source="food"
-      data-crop="${escapeHtml(item.name)}"
-      data-district="${escapeHtml(item.sourceDistrict)}"
-      data-type="${escapeHtml(item.type)}"
-      data-price="${Number(item.pricePerKg)}"
-      data-date="${escapeHtml(item.createdAt || '')}"
-      data-image="${escapeHtml(validImageUrl(item.imageUrl) ? item.imageUrl : imageForName(item.name))}"
-    >
-      <img src="${validImageUrl(item.imageUrl) ? item.imageUrl : imageForName(item.name)}" alt="${item.name}" class="card-image" />
-      <h4>${item.name}</h4>
-      <p class="listing-meta">${item.type} | ${item.sourceDistrict}</p>
-      <strong>${fmt(item.pricePerKg)}</strong>
-    </article>
+    <div class="swiper-slide">
+      <article
+        class="food-slide-card clickable-crop-card"
+        data-card-source="food"
+        data-crop="${escapeHtml(item.name)}"
+        data-district="${escapeHtml(item.sourceDistrict)}"
+        data-type="${escapeHtml(item.type)}"
+        data-price="${Number(item.pricePerKg)}"
+        data-date="${escapeHtml(item.createdAt || '')}"
+        data-image="${escapeHtml(validImageUrl(item.imageUrl) ? item.imageUrl : imageForName(item.name))}"
+      >
+        <div class="food-slide-img-wrap">
+          <img
+            src="${validImageUrl(item.imageUrl) ? item.imageUrl : imageForName(item.name)}"
+            alt="${item.name}"
+            class="food-slide-img"
+            loading="lazy"
+            decoding="async"
+            width="640"
+            height="400"
+          />
+        </div>
+        <div class="food-slide-body">
+          <h4 class="food-slide-name">${item.name}</h4>
+          <p class="food-slide-meta">${item.type} | ${item.sourceDistrict}</p>
+          <span class="food-slide-price">${fmt(item.pricePerKg)}</span>
+        </div>
+      </article>
+    </div>
   `).join('');
-  setupRevealAnimations();
+
+  if (window._foodSwiper) {
+    window._foodSwiper.destroy(true, true);
+    window._foodSwiper = null;
+  }
+
+  if (items.length) {
+    window._foodSwiper = new Swiper('.food-carousel', {
+      slidesPerView: 5,
+      spaceBetween: 24,
+      loop: true,
+      speed: 4000,
+      autoplay: {
+        delay: 0,
+        disableOnInteraction: false
+      },
+      freeMode: {
+        enabled: true,
+        momentum: false
+      },
+      grabCursor: true,
+      allowTouchMove: true,
+      breakpoints: {
+        0:    { slidesPerView: 1.5, spaceBetween: 12 },
+        640:  { slidesPerView: 3, spaceBetween: 16 },
+        1024: { slidesPerView: 5, spaceBetween: 24 }
+      }
+    });
+
+    const carouselEl = document.querySelector('.food-carousel');
+    if (carouselEl) {
+      carouselEl.addEventListener('mouseenter', () => {
+        if (window._foodSwiper && window._foodSwiper.autoplay) {
+          window._foodSwiper.autoplay.stop();
+        }
+      });
+      carouselEl.addEventListener('mouseleave', () => {
+        if (window._foodSwiper && window._foodSwiper.autoplay) {
+          window._foodSwiper.autoplay.start();
+        }
+      });
+    }
+  }
 }
 
 function renderInsights(data) {
@@ -674,12 +1252,27 @@ function renderInsights(data) {
     <article class="card mini"><h4>${lang === 'ta' ? 'அடைவு முன்னேற்றம்' : 'Reach Progress'}</h4><strong>${reachPercent}%</strong></article>
     <article class="card mini"><h4>${lang === 'ta' ? 'பட்டியல் மதிப்பு' : 'Listing Value'}</h4><strong>${fmtMoney(potentialValue)}</strong></article>
   `;
-  setupRevealAnimations();
+  setupRevealAnimations(insightCards);
+}
+
+function formattedListingDate(value) {
+  const parsed = Date.parse(value || '');
+  if (!Number.isFinite(parsed)) return '-';
+  return new Date(parsed).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function buildWhatsAppLink(phone, message) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  const waPhone = digits.startsWith('91') ? digits : `91${digits}`;
+  return `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
 }
 
 function listingCard(item) {
   const image = validImageUrl(item.photoUrl) ? item.photoUrl : imageForName(item.cropType);
-  const msg = encodeURIComponent(`Hello ${item.farmerName}, I want to buy ${item.cropType}.`);
   const encodedFarmer = encodeURIComponent(item.farmerName);
   const encodedCrop = encodeURIComponent(item.cropType);
   const encodedDistrict = encodeURIComponent(item.district);
@@ -687,8 +1280,40 @@ function listingCard(item) {
   const encodedPrice = encodeURIComponent(item.pricePerKg);
   const encodedPhone = encodeURIComponent(item.phone);
   const quantity = Number(item.quantity) || 0;
-  const totalValue = quantity * (Number(item.pricePerKg) || 0);
+  const unitPrice = Number(item.pricePerKg) || 0;
+  const totalValue = quantity * unitPrice;
   const recency = recencyLabel(item.createdAt);
+  const postedOn = formattedListingDate(item.createdAt);
+  const quantityText = `${quantity.toLocaleString('en-IN')} kg`;
+  const priceText = fmt(unitPrice);
+  const totalText = fmtMoney(totalValue);
+
+  const fullDetailsMessage = lang === 'ta'
+    ? `வணக்கம் ${item.farmerName},\n\nநான் உங்கள் ${item.cropType} பட்டியலைப் பார்த்தேன். வாங்க ஆர்வமாக உள்ளேன்.\n\nபட்டியல் முழு விவரம்:\n- பயிர்: ${item.cropType}\n- அளவு: ${quantityText}\n- விலை: ${priceText}\n- மொத்த மதிப்பு: ${totalText}\n- கிராமம்: ${item.village}\n- மாவட்டம்: ${item.district}\n- தொடர்பு எண்: ${item.phone}\n- பதிவிட்ட தேதி: ${postedOn}\n\nதற்போதைய இருப்பு மற்றும் இறுதி விலையை பகிரவும்.`
+    : `Hello ${item.farmerName},\n\nI am interested in your ${item.cropType} listing.\n\nFull listing details:\n- Crop: ${item.cropType}\n- Quantity: ${quantityText}\n- Price: ${priceText}\n- Total value: ${totalText}\n- Village: ${item.village}\n- District: ${item.district}\n- Contact: ${item.phone}\n- Posted on: ${postedOn}\n\nPlease confirm current stock and your best final price.`;
+
+  const negotiateMessage = lang === 'ta'
+    ? `வணக்கம் ${item.farmerName}, ${item.cropType}க்கு விலை பேசி ஒப்பந்தம் செய்ய விரும்புகிறேன்.\nஅளவு: ${quantityText}\nதற்போதைய விலை: ${priceText}\nசிறந்த பேசக்கூடிய விலையை தெரிவிக்கவும்.`
+    : `Hello ${item.farmerName}, I want to negotiate price for ${item.cropType}.\nQuantity: ${quantityText}\nCurrent listed price: ${priceText}\nPlease share your best negotiable price.`;
+
+  const logisticsMessage = lang === 'ta'
+    ? `வணக்கம் ${item.farmerName}, ${item.cropType}க்கு எடுப்பு/டெலிவரி விவரம் வேண்டுகிறது.\nஇடம்: ${item.village}, ${item.district}\nஅளவு: ${quantityText}\nஎந்த தேதி கிடைக்கும் என்று பகிரவும்.`
+    : `Hello ${item.farmerName}, I need pickup/delivery details for ${item.cropType}.\nLocation: ${item.village}, ${item.district}\nQuantity: ${quantityText}\nPlease share available date and transport details.`;
+
+  const confirmMessage = lang === 'ta'
+    ? `வணக்கம் ${item.farmerName}, ${item.cropType}க்கான ஆர்டரை உறுதி செய்ய விரும்புகிறேன்.\nஅளவு: ${quantityText}\nவிலை: ${priceText}\nஅடுத்த படியை தெரிவிக்கவும்.`
+    : `Hello ${item.farmerName}, I would like to confirm the order for ${item.cropType}.\nQuantity: ${quantityText}\nPrice: ${priceText}\nPlease share next steps to complete the deal.`;
+
+  const waPrimaryLabel = lang === 'ta' ? 'முழு விவரம் WhatsApp' : 'WhatsApp Full Details';
+  const waNegotiateLabel = lang === 'ta' ? 'விலை பேச' : 'Negotiate Price';
+  const waLogisticsLabel = lang === 'ta' ? 'எடுப்பு / டெலிவரி' : 'Pickup / Delivery';
+  const waConfirmLabel = lang === 'ta' ? 'ஆர்டர் உறுதி' : 'Confirm Order';
+
+  const waFullLink = buildWhatsAppLink(item.phone, fullDetailsMessage);
+  const waNegotiateLink = buildWhatsAppLink(item.phone, negotiateMessage);
+  const waLogisticsLink = buildWhatsAppLink(item.phone, logisticsMessage);
+  const waConfirmLink = buildWhatsAppLink(item.phone, confirmMessage);
+
   return `
     <article
       class="listing-card clickable-crop-card"
@@ -703,15 +1328,24 @@ function listingCard(item) {
       data-date="${escapeHtml(item.createdAt || '')}"
       data-image="${escapeHtml(image)}"
     >
-      <img src="${image}" alt="${item.cropType}" class="card-image" />
+      <img
+        src="${image}"
+        alt="${item.cropType}"
+        class="card-image"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        width="640"
+        height="400"
+      />
       <h4>${item.cropType} - ${fmt(item.pricePerKg)}</h4>
       <p class="listing-meta">${item.farmerName} | ${item.village}, ${item.district}</p>
       <p class="listing-meta">${item.quantity} kg | ${fmtMoney(totalValue)}</p>
       <p class="listing-meta">${recency}</p>
-      <div class="actions">
-        <a class="wa" target="_blank" href="https://wa.me/91${item.phone}?text=${msg}">${lang === 'ta' ? 'வாட்ஸ்அப் தொடர்பு' : 'WhatsApp Contact'}</a>
+      <div class="actions listing-primary-actions">
+        <a class="wa action-btn action-btn-main" target="_blank" href="${waFullLink}">${waPrimaryLabel}</a>
         <button
-          class="btn chat-help-btn"
+          class="btn chat-help-btn action-btn action-btn-chat"
           type="button"
           data-phone="${encodedPhone}"
           data-farmer="${encodedFarmer}"
@@ -720,6 +1354,11 @@ function listingCard(item) {
           data-quantity="${encodedQuantity}"
           data-price="${encodedPrice}"
         >${i18n[lang].chatbotHelpLabel}</button>
+      </div>
+      <div class="wa-more listing-secondary-actions">
+        <a class="wa action-btn action-btn-tone action-btn-negotiate" target="_blank" href="${waNegotiateLink}">${waNegotiateLabel}</a>
+        <a class="wa action-btn action-btn-tone action-btn-logistics" target="_blank" href="${waLogisticsLink}">${waLogisticsLabel}</a>
+        <a class="wa action-btn action-btn-tone action-btn-confirm" target="_blank" href="${waConfirmLink}">${waConfirmLabel}</a>
       </div>
     </article>
   `;
@@ -733,7 +1372,7 @@ function renderListings(listings) {
         ? 'பொருந்தும் பட்டியல் இல்லை'
         : 'No matching listings.';
     }
-    setupRevealAnimations();
+    setupRevealAnimations(listingCards);
     return;
   }
 
@@ -745,7 +1384,7 @@ function renderListings(listings) {
   }
 
   listingCards.innerHTML = listings.map(listingCard).join('');
-  setupRevealAnimations();
+  setupRevealAnimations(listingCards);
 }
 
 function renderRealGallery(listings) {
@@ -757,7 +1396,7 @@ function renderRealGallery(listings) {
 
   if (!galleryItems.length) {
     realGalleryCards.innerHTML = `<p class="muted">${lang === 'ta' ? 'படங்கள் கிடைக்கவில்லை' : 'No crop photos available yet.'}</p>`;
-    setupRevealAnimations();
+    setupRevealAnimations(realGalleryCards);
     return;
   }
 
@@ -775,14 +1414,23 @@ function renderRealGallery(listings) {
       data-date="${escapeHtml(item.createdAt || '')}"
       data-image="${escapeHtml(validImageUrl(item.photoUrl) ? item.photoUrl : imageForName(item.cropType))}"
     >
-      <img src="${validImageUrl(item.photoUrl) ? item.photoUrl : imageForName(item.cropType)}" alt="${item.cropType}" class="gallery-image" />
+      <img
+        src="${validImageUrl(item.photoUrl) ? item.photoUrl : imageForName(item.cropType)}"
+        alt="${item.cropType}"
+        class="gallery-image"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        width="800"
+        height="500"
+      />
       <div class="gallery-overlay">
         <h4>${item.cropType}</h4>
         <p>${item.farmerName} | ${item.district}</p>
       </div>
     </article>
   `).join('');
-  setupRevealAnimations();
+  setupRevealAnimations(realGalleryCards);
 }
 
 function applyAdvancedListingFilters(listings, filters) {
@@ -833,7 +1481,7 @@ function renderSchemes(schemes) {
       <a href="${s.link}" target="_blank">${lang === 'ta' ? 'மேலும் பார்க்க' : 'Learn more'}</a>
     </article>
   `).join('');
-  setupRevealAnimations();
+  setupRevealAnimations(schemesBox);
 }
 
 function renderAboutMe(data) {
@@ -849,29 +1497,48 @@ function renderAboutMe(data) {
   const firstLetter = name ? name[0].toUpperCase() : 'U';
   const missionLabel = lang === 'ta' ? 'இலக்கு' : 'Mission';
   const locationLabel = lang === 'ta' ? 'இடம்' : 'Location';
-  const contactLabel = lang === 'ta' ? 'தொடர்பு' : 'Contact';
+  const contactLabel = lang === 'ta' ? 'மின்னஞ்சல்' : 'Email';
   const founderVoice = lang === 'ta' ? 'நிறுவனர் குரல்' : 'Founder Voice';
+  const profileTagline = lang === 'ta' ? 'விவசாயிகளுக்கான டிஜிட்டல் பாலம்' : 'Building a digital bridge for farmers';
+  const contactRaw = String(data.contact || '').trim();
+  const contactValue = escapeHtml(contactRaw);
+  const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactRaw);
+  const mailHref = hasEmail ? encodeURI(`mailto:${contactRaw}`) : '#';
+  const connectLabel = lang === 'ta' ? 'மின்னஞ்சல் அனுப்பு' : 'Send Email';
 
   aboutMeBox.innerHTML = `
-    <div class="about-header-wrap">
-      <div class="about-avatar">${firstLetter}</div>
-      <div>
-        <p class="about-kicker">${founderVoice}</p>
-        <h4 class="about-name">${name}</h4>
-        <p class="about-role">${escapeHtml(role)}</p>
+    <div class="about-shell">
+      <div class="about-header-wrap">
+        <div class="about-avatar">${firstLetter}</div>
+        <div class="about-title-wrap">
+          <p class="about-kicker">${founderVoice}</p>
+          <h4 class="about-name">${name}</h4>
+          <p class="about-role">${escapeHtml(role)}</p>
+          <p class="about-tagline">${profileTagline}</p>
+        </div>
+        ${hasEmail ? `<a class="about-contact-btn" href="${mailHref}">${connectLabel}</a>` : ''}
+      </div>
+      <p class="about-bio">"${escapeHtml(bio)}"</p>
+      <div class="about-mission-card">
+        <p class="about-label">${missionLabel}</p>
+        <p>${escapeHtml(mission)}</p>
+      </div>
+      <div class="about-info-grid">
+        <article class="about-info-item">
+          <p class="about-info-label">${locationLabel}</p>
+          <strong>${escapeHtml(data.location || '')}</strong>
+        </article>
+        <article class="about-info-item">
+          <p class="about-info-label">${contactLabel}</p>
+          ${hasEmail
+    ? `<a class="about-email-link" href="${mailHref}">${contactValue}</a>`
+    : `<strong>${contactValue || '-'}</strong>`
+  }
+        </article>
       </div>
     </div>
-    <p class="about-bio">"${escapeHtml(bio)}"</p>
-    <div class="about-mission-card">
-      <p class="about-label">${missionLabel}</p>
-      <p>${escapeHtml(mission)}</p>
-    </div>
-    <div class="about-meta">
-      <span>${locationLabel}: ${escapeHtml(data.location || '')}</span>
-      <span>${contactLabel}: ${escapeHtml(data.contact || '')}</span>
-    </div>
   `;
-  setupRevealAnimations();
+  setupRevealAnimations(aboutMeBox);
 }
 
 async function fetchJson(url, options) {
@@ -884,20 +1551,27 @@ async function fetchJson(url, options) {
 }
 
 async function loadCoreData() {
+  const filterDistrictInput = document.getElementById('filterDistrictInput');
+  const selectedDistrict = filterDistrictInput?.value || '';
+  const selectedLiveFilters = readTamilNaduLiveFilters();
   const [market, farmers, listings, schemes, foodItems, insights, livePrices, about] = await Promise.all([
-    fetchJson('/api/market-prices'),
+    fetchJson('/api/market-prices?source=live'),
     fetchJson('/api/farmers'),
     fetchJson('/api/listings'),
     fetchJson('/api/schemes'),
     fetchJson('/api/food-items'),
     fetchJson('/api/insights'),
-    fetchJson('/api/live-district-prices'),
+    fetchJson('/api/live-district-prices?source=live'),
     fetchJson('/api/about')
   ]);
 
   marketData = market;
   farmersData = farmers;
   listingData = listings;
+  setDistrictOptions('filterDistrictInput', 'filterDistrictOptions');
+  if (filterDistrictInput && selectedDistrict) {
+    filterDistrictInput.value = selectedDistrict;
+  }
   liveDistrictData = livePrices;
   aboutData = about;
   const initialFilters = {
@@ -916,69 +1590,150 @@ async function loadCoreData() {
   renderFoodItems(foodItems);
   renderInsights(insights);
   renderAboutMe(aboutData);
-  setupRevealAnimations();
+  await loadTamilNaduLivePrices(selectedLiveFilters);
 }
 
-document.getElementById('farmerForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target).entries());
+if (farmerForm) {
+  farmerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
 
-  try {
-    await fetchJson('/api/farmers', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    e.target.reset();
-    await loadCoreData();
-    alert(lang === 'ta' ? 'விவசாயி பதிவு வெற்றிகரமாக முடிந்தது' : 'Farmer saved successfully');
-  } catch (err) {
-    alert(err.message);
-  }
-});
-
-document.getElementById('listingForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target).entries());
-
-  try {
-    await fetchJson('/api/listings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    e.target.reset();
-    await loadCoreData();
-    alert(lang === 'ta' ? 'பட்டியல் பதிவு செய்யப்பட்டது' : 'Listing posted');
-  } catch (err) {
-    alert(err.message);
-  }
-});
-
-document.getElementById('filterForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const filters = Object.fromEntries(new FormData(e.target).entries());
-  const query = new URLSearchParams();
-
-  ['district', 'cropType', 'minPrice', 'maxPrice'].forEach((key) => {
-    const value = String(filters[key] || '').trim();
-    if (value) query.set(key, value);
+    try {
+      await fetchJson('/api/farmers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      e.target.reset();
+      await loadCoreData();
+      alert(lang === 'ta' ? 'விவசாயி பதிவு வெற்றிகரமாக முடிந்தது' : 'Farmer saved successfully');
+    } catch (err) {
+      alert(err.message);
+    }
   });
+}
 
-  const filtered = await fetchJson(`/api/listings?${query.toString()}`);
-  const advancedFiltered = applyAdvancedListingFilters(filtered, filters);
-  renderListings(advancedFiltered);
-  renderRealGallery(advancedFiltered);
-});
+if (listingForm) {
+  listingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+
+    try {
+      await fetchJson('/api/listings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      e.target.reset();
+      await loadCoreData();
+      alert(lang === 'ta' ? 'பட்டியல் பதிவு செய்யப்பட்டது' : 'Listing posted');
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+if (filterForm) {
+  filterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const filters = Object.fromEntries(new FormData(e.target).entries());
+    const query = new URLSearchParams();
+
+    ['district', 'cropType', 'minPrice', 'maxPrice'].forEach((key) => {
+      const value = String(filters[key] || '').trim();
+      if (value) query.set(key, value);
+    });
+
+    const filtered = await fetchJson(`/api/listings?${query.toString()}`);
+    const advancedFiltered = applyAdvancedListingFilters(filtered, filters);
+    renderListings(advancedFiltered);
+    renderRealGallery(advancedFiltered);
+  });
+}
 
 if (filterResetBtn) {
   filterResetBtn.addEventListener('click', () => {
-    const form = document.getElementById('filterForm');
-    form.reset();
+    if (!filterForm) return;
+    filterForm.reset();
+    setDistrictOptions('filterDistrictInput', 'filterDistrictOptions');
     setCropOptions('filterCropSelect', true);
     setAdvancedFilterOptions();
     renderListings(listingData);
     renderRealGallery(listingData);
+  });
+}
+
+if (filterDistrictInputEl) {
+  filterDistrictInputEl.addEventListener('input', () => {
+    setDistrictOptions('filterDistrictInput', 'filterDistrictOptions', filterDistrictInputEl.value);
+  });
+
+  filterDistrictInputEl.addEventListener('focus', () => {
+    setDistrictOptions('filterDistrictInput', 'filterDistrictOptions');
+    if (typeof filterDistrictInputEl.showPicker === 'function') {
+      try {
+        filterDistrictInputEl.showPicker();
+      } catch {
+        // ignore when browser blocks programmatic picker
+      }
+    }
+  });
+}
+
+if (tnLiveFilterForm) {
+  tnLiveFilterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await loadTamilNaduLivePrices(readTamilNaduLiveFilters());
+    } catch (err) {
+      if (tnLiveSummary) tnLiveSummary.textContent = err.message;
+    }
+  });
+}
+
+if (tnLiveResetBtn) {
+  tnLiveResetBtn.addEventListener('click', async () => {
+    if (tnLiveSearchInput) tnLiveSearchInput.value = '';
+    if (tnLiveCategorySelect) tnLiveCategorySelect.value = '';
+    if (tnLiveDistrictSelect) tnLiveDistrictSelect.value = '';
+    try {
+      await loadTamilNaduLivePrices({ q: '', category: '', district: '' });
+    } catch (err) {
+      if (tnLiveSummary) tnLiveSummary.textContent = err.message;
+    }
+  });
+}
+
+if (tnLiveCategorySelect) {
+  tnLiveCategorySelect.addEventListener('change', async () => {
+    try {
+      await loadTamilNaduLivePrices(readTamilNaduLiveFilters());
+    } catch (err) {
+      if (tnLiveSummary) tnLiveSummary.textContent = err.message;
+    }
+  });
+}
+
+if (tnLiveDistrictSelect) {
+  tnLiveDistrictSelect.addEventListener('change', async () => {
+    try {
+      await loadTamilNaduLivePrices(readTamilNaduLiveFilters());
+    } catch (err) {
+      if (tnLiveSummary) tnLiveSummary.textContent = err.message;
+    }
+  });
+}
+
+if (tnLiveSearchInput) {
+  tnLiveSearchInput.addEventListener('input', () => {
+    if (tnLiveSearchDebounce) clearTimeout(tnLiveSearchDebounce);
+    tnLiveSearchDebounce = window.setTimeout(async () => {
+      try {
+        await loadTamilNaduLivePrices(readTamilNaduLiveFilters());
+      } catch (err) {
+        if (tnLiveSummary) tnLiveSummary.textContent = err.message;
+      }
+    }, 260);
   });
 }
 
@@ -992,28 +1747,32 @@ if (filterResetBtn) {
   if (root) root.addEventListener('click', onCardClickOpenDetails);
 });
 
-listingCards.addEventListener('click', (e) => {
-  const button = e.target.closest('.chat-help-btn');
-  if (!button) return;
+if (listingCards) {
+  listingCards.addEventListener('click', (e) => {
+    const button = e.target.closest('.chat-help-btn');
+    if (!button) return;
 
-  const listing = {
-    phone: safeDecode(button.dataset.phone),
-    farmerName: safeDecode(button.dataset.farmer),
-    cropType: safeDecode(button.dataset.crop),
-    district: safeDecode(button.dataset.district),
-    quantity: Number(safeDecode(button.dataset.quantity)) || 100,
-    pricePerKg: Number(safeDecode(button.dataset.price)) || 0
-  };
+    const listing = {
+      phone: safeDecode(button.dataset.phone),
+      farmerName: safeDecode(button.dataset.farmer),
+      cropType: safeDecode(button.dataset.crop),
+      district: safeDecode(button.dataset.district),
+      quantity: Number(safeDecode(button.dataset.quantity)) || 100,
+      pricePerKg: Number(safeDecode(button.dataset.price)) || 0
+    };
 
-  openChatbotForListing(listing);
-});
+    openChatbotForListing(listing);
+  });
+}
 
-chatbotClose.addEventListener('click', closeChatbotModal);
+if (chatbotClose) chatbotClose.addEventListener('click', closeChatbotModal);
 if (cropDetailClose) cropDetailClose.addEventListener('click', closeCropDetail);
 
-chatbotModal.addEventListener('click', (e) => {
-  if (e.target === chatbotModal) closeChatbotModal();
-});
+if (chatbotModal) {
+  chatbotModal.addEventListener('click', (e) => {
+    if (e.target === chatbotModal) closeChatbotModal();
+  });
+}
 
 if (cropDetailModal) {
   cropDetailModal.addEventListener('click', (e) => {
@@ -1027,96 +1786,144 @@ document.addEventListener('keydown', (e) => {
   if (!chatbotModal.hidden) closeChatbotModal();
 });
 
-chatbotForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!activeChatListing) return;
+if (chatbotForm) {
+  chatbotForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!activeChatListing) return;
 
-  const payload = {
-    sourceLang: chatbotSourceLang.value,
-    targetLang: chatbotTargetLang.value,
-    message: chatbotMessage.value,
-    context: {
-      farmerName: activeChatListing.farmerName,
-      crop: activeChatListing.cropType,
-      quantity: activeChatListing.quantity,
-      district: activeChatListing.district,
-      pricePerKg: activeChatListing.pricePerKg
+    const payload = {
+      sourceLang: chatbotSourceLang.value,
+      targetLang: chatbotTargetLang.value,
+      message: chatbotMessage.value,
+      context: {
+        farmerName: activeChatListing.farmerName,
+        crop: activeChatListing.cropType,
+        quantity: activeChatListing.quantity,
+        district: activeChatListing.district,
+        pricePerKg: activeChatListing.pricePerKg
+      }
+    };
+
+    try {
+      const data = await fetchJson('/api/chatbot/assist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      translatedChatMessage = data.translatedMessage || '';
+      const suggestions = (data.replySuggestions || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('');
+      chatbotResult.innerHTML = `
+        <strong>${escapeHtml(data.targetLanguageLabel)}:</strong>
+        <p>${escapeHtml(translatedChatMessage)}</p>
+        <p><strong>Intent:</strong> ${escapeHtml(data.intent)}</p>
+        <p><strong>${lang === 'ta' ? 'பதில் பரிந்துரைகள்' : 'Reply Suggestions'}:</strong></p>
+        <ul>${suggestions}</ul>
+      `;
+
+      chatbotWhatsAppBtn.href =
+        `https://wa.me/91${activeChatListing.phone}?text=${encodeURIComponent(data.whatsappReadyMessage || translatedChatMessage)}`;
+    } catch (err) {
+      chatbotResult.textContent = err.message;
     }
-  };
+  });
+}
 
-  try {
-    const data = await fetchJson('/api/chatbot/assist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-
-    translatedChatMessage = data.translatedMessage || '';
-    const suggestions = (data.replySuggestions || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('');
-    chatbotResult.innerHTML = `
-      <strong>${escapeHtml(data.targetLanguageLabel)}:</strong>
-      <p>${escapeHtml(translatedChatMessage)}</p>
-      <p><strong>Intent:</strong> ${escapeHtml(data.intent)}</p>
-      <p><strong>${lang === 'ta' ? 'பதில் பரிந்துரைகள்' : 'Reply Suggestions'}:</strong></p>
-      <ul>${suggestions}</ul>
-    `;
-
-    chatbotWhatsAppBtn.href =
-      `https://wa.me/91${activeChatListing.phone}?text=${encodeURIComponent(data.whatsappReadyMessage || translatedChatMessage)}`;
-  } catch (err) {
-    chatbotResult.textContent = err.message;
-  }
-});
-
-chatbotCopyBtn.addEventListener('click', async () => {
-  if (!translatedChatMessage) return;
-  try {
-    await navigator.clipboard.writeText(translatedChatMessage);
-    chatbotResult.insertAdjacentHTML('beforeend', `<p class="muted">${lang === 'ta' ? 'நகலெடுக்கப்பட்டது' : 'Copied to clipboard'}</p>`);
-  } catch {
-    alert(lang === 'ta' ? 'நகலெடுக்க முடியவில்லை' : 'Unable to copy message');
-  }
-});
-
-document.getElementById('aiForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const query = new URLSearchParams(Object.fromEntries(new FormData(e.target).entries()));
-
-  try {
-    const data = await fetchJson(`/api/suggestion?${query.toString()}`);
-    if (!data.recommendedPrice) {
-      aiResult.innerHTML = `<strong>${lang === 'ta' ? 'தரவு போதவில்லை' : 'Insufficient data'}</strong><br>${data.reason}`;
-      return;
+if (chatbotCopyBtn) {
+  chatbotCopyBtn.addEventListener('click', async () => {
+    if (!translatedChatMessage) return;
+    try {
+      await navigator.clipboard.writeText(translatedChatMessage);
+      chatbotResult.insertAdjacentHTML('beforeend', `<p class="muted">${lang === 'ta' ? 'நகலெடுக்கப்பட்டது' : 'Copied to clipboard'}</p>`);
+    } catch {
+      alert(lang === 'ta' ? 'நகலெடுக்க முடியவில்லை' : 'Unable to copy message');
     }
+  });
+}
 
-    aiResult.innerHTML = `
-      <strong>${lang === 'ta' ? 'பரிந்துரைக்கப்பட்ட விலை' : 'Recommended Price'}: ${fmt(data.recommendedPrice)}</strong><br>
-      ${lang === 'ta' ? 'சந்தை சராசரி' : 'Market Avg'}: ${data.marketAverage ? fmt(data.marketAverage) : '-'} | ${lang === 'ta' ? 'அருகிலுள்ள சராசரி' : 'Nearby Avg'}: ${data.nearbyAverage ? fmt(data.nearbyAverage) : '-'}<br>
-      ${lang === 'ta' ? 'தேவை மதிப்பெண்' : 'Demand Score'}: ${data.demandScore || '-'} | ${lang === 'ta' ? 'போக்கு' : 'Trend'}: ${data.trend}<br>
-      ${lang === 'ta' ? 'மாதிரி' : 'Model'}: v${data.modelVersion} (${data.confidence})
-    `;
-  } catch (err) {
-    aiResult.textContent = err.message;
-  }
+if (aiForm && aiResult) {
+  aiForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const query = new URLSearchParams(Object.fromEntries(new FormData(e.target).entries()));
+
+    try {
+      const data = await fetchJson(`/api/suggestion?${query.toString()}`);
+      if (!data.recommendedPrice) {
+        aiResult.innerHTML = `<strong>${lang === 'ta' ? 'தரவு போதவில்லை' : 'Insufficient data'}</strong><br>${data.reason}`;
+        return;
+      }
+
+      aiResult.innerHTML = `
+        <strong>${lang === 'ta' ? 'பரிந்துரைக்கப்பட்ட விலை' : 'Recommended Price'}: ${fmt(data.recommendedPrice)}</strong><br>
+        ${lang === 'ta' ? 'சந்தை சராசரி' : 'Market Avg'}: ${data.marketAverage ? fmt(data.marketAverage) : '-'} | ${lang === 'ta' ? 'அருகிலுள்ள சராசரி' : 'Nearby Avg'}: ${data.nearbyAverage ? fmt(data.nearbyAverage) : '-'}<br>
+        ${lang === 'ta' ? 'தேவை மதிப்பெண்' : 'Demand Score'}: ${data.demandScore || '-'} | ${lang === 'ta' ? 'போக்கு' : 'Trend'}: ${data.trend}<br>
+        ${lang === 'ta' ? 'மாதிரி' : 'Model'}: v${data.modelVersion} (${data.confidence})
+      `;
+    } catch (err) {
+      aiResult.textContent = err.message;
+    }
+  });
+}
+
+if (langToggle) {
+  langToggle.addEventListener('click', async () => {
+    lang = lang === 'en' ? 'ta' : 'en';
+    applyTranslations();
+    await loadCoreData();
+  });
+}
+
+if (farmerLogoutBtn) {
+  farmerLogoutBtn.addEventListener('click', async () => {
+    const token = readAuthToken();
+    try {
+      if (token) {
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+      }
+    } catch (err) {
+      console.warn('Logout request failed', err);
+    } finally {
+      clearAuthSession();
+      setLoggedOutNav();
+      window.location.replace(loginRedirectUrl());
+    }
+  });
+}
+
+backButtons.forEach((button) => {
+  button.addEventListener('click', backOrHome);
 });
 
-langToggle.addEventListener('click', async () => {
-  lang = lang === 'en' ? 'ta' : 'en';
+async function initDashboardPage() {
+  const allowed = await ensureDashboardAccess();
+  if (!allowed) return;
+
   applyTranslations();
-  await loadCoreData();
-});
-
-applyTranslations();
-loadCoreData().catch((err) => {
-  console.error(err);
-  alert('Failed to load data from backend.');
-});
-
-setInterval(async () => {
   try {
-    liveDistrictData = await fetchJson('/api/live-district-prices');
-    renderLiveDistrictPrices(liveDistrictData);
+    await loadCoreData();
   } catch (err) {
-    console.error('Live district refresh failed', err);
+    console.error(err);
+    alert('Failed to load data from backend.');
+    return;
   }
-}, 30000);
+
+  setInterval(async () => {
+    try {
+      liveDistrictData = await fetchJson('/api/live-district-prices?source=live');
+      renderLiveDistrictPrices(liveDistrictData);
+    } catch (err) {
+      console.error('Live district refresh failed', err);
+    }
+
+    try {
+      await loadTamilNaduLivePrices(readTamilNaduLiveFilters());
+    } catch (err) {
+      console.error('Tamil Nadu live price refresh failed', err);
+    }
+  }, 30000);
+}
+
+initDashboardPage();

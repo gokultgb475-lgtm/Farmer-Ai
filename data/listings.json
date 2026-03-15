@@ -1,15 +1,53 @@
 [
   {
-    "id": "L1771991056904",
-    "farmerName": "vimal",
+    "id": "L1773133839660",
+    "farmerName": "Arun S",
+    "district": "Tenkasi",
+    "village": "Kadayam",
+    "phone": "8438002784",
+    "cropType": "Rice",
+    "quantity": 10,
+    "pricePerKg": 700,
+    "photoUrl": "/images/rice.jpg",
+    "createdAt": "2026-03-10T09:10:39.660Z"
+  },
+  {
+    "id": "L1773031172285",
+    "farmerName": "Praveen Kumar",
     "district": "Madurai",
-    "village": "Ampalathadi",
-    "phone": "6379498151",
-    "cropType": "Paddy",
-    "quantity": 100,
-    "pricePerKg": 35,
-    "photoUrl": "/images/paddy.jpg",
-    "createdAt": "2026-02-25T03:44:16.904Z"
+    "village": "Alagarkovil",
+    "phone": "6374978356",
+    "cropType": "Drumstick",
+    "quantity": 1,
+    "pricePerKg": 20,
+    "photoUrl": "/images/drumstick.jpg",
+    "createdAt": "2026-03-09T04:39:32.285Z",
+    "updatedAt": "2026-03-09T06:46:23.135Z"
+  },
+  {
+    "id": "L1772510686566",
+    "farmerName": "akshith",
+    "district": "madurai",
+    "village": "parktown",
+    "phone": "6382868202",
+    "cropType": "Mango",
+    "quantity": 1,
+    "pricePerKg": 30,
+    "photoUrl": "/images/mango.jpg",
+    "createdAt": "2026-03-03T04:04:46.567Z"
+  },
+  {
+    "id": "L1772283334063",
+    "farmerName": "selva",
+    "district": "Thoothukudi",
+    "village": "sivanthipatti",
+    "phone": "9025829592",
+    "cropType": "Guava",
+    "quantity": 1,
+    "pricePerKg": 50,
+    "photoUrl": "/images/guava.jpg",
+    "createdAt": "2026-02-28T12:55:34.063Z",
+    "updatedAt": "2026-02-28T13:27:03.097Z"
   },
   {
     "id": "L1771990441235",
@@ -24,18 +62,6 @@
     "createdAt": "2026-02-25T03:34:01.236Z"
   },
   {
-    "id": "L1771944185392",
-    "farmerName": "Nithish",
-    "district": "Thoothukudi",
-    "village": "Tirunelveli",
-    "phone": "6383789696",
-    "cropType": "Cotton",
-    "quantity": 300,
-    "pricePerKg": 189,
-    "photoUrl": "/images/cotton.jpg",
-    "createdAt": "2026-02-24T14:43:05.392Z"
-  },
-  {
     "id": "L1771939972996",
     "farmerName": "Aathi",
     "district": "theni",
@@ -48,18 +74,6 @@
     "createdAt": "2026-02-24T13:32:52.996Z"
   },
   {
-    "id": "L1771938728418",
-    "farmerName": "selva",
-    "district": "tuthukudi",
-    "village": "Sivendipatti",
-    "phone": "9384408827",
-    "cropType": "Banana",
-    "quantity": 100,
-    "pricePerKg": 32.9,
-    "photoUrl": "/images/banana.jpg",
-    "createdAt": "2026-02-24T13:12:08.418Z"
-  },
-  {
     "id": "L1771938563069",
     "farmerName": "Gokul",
     "district": "tenkasi",
@@ -70,17 +84,5 @@
     "pricePerKg": 62.2,
     "photoUrl": "/images/groundnut.jpg",
     "createdAt": "2026-02-24T13:09:23.069Z"
-  },
-  {
-    "id": "L1001",
-    "farmerName": "Muthu",
-    "district": "Thanjavur",
-    "village": "Kumbakonam",
-    "phone": "9876543210",
-    "cropType": "Paddy",
-    "quantity": 1200,
-    "pricePerKg": 29.7,
-    "photoUrl": "/images/paddy.jpg",
-    "createdAt": "2026-02-22T10:30:00.000Z"
   }
 ]

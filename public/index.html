@@ -3,21 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uzhavar Bridge</title>
+  <title>Uzhavar Bridge Live | Farmer Market Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="/images/uzhavar-logo.svg" />
+  <link rel="shortcut icon" href="/images/uzhavar-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="home-page">
   <header class="hero">
     <nav class="topbar container">
       <div class="brand">
-        <p class="brand-kicker">Tamil Nadu Farmer Network</p>
-        <h1>Uzhavar Bridge</h1>
+        <div class="brand-display">
+          <a class="brand-logo-link" href="/" aria-label="Uzhavar Bridge Home">
+            <img src="/images/uzhavar-logo.svg" alt="Uzhavar Bridge logo" class="brand-logo" />
+          </a>
+          <div class="brand-copy">
+            <p class="brand-kicker">Professional Farmer Intelligence Platform</p>
+            <h1>Uzhavar Bridge Live</h1>
+            <p class="brand-tagline">
+              <span>Official-style live mandi insights, buyer pipeline, and AI pricing support</span>
+              <span>நேரடி மண்டி தகவல், வாங்குபவர் இணைப்பு, மற்றும் ஏ.ஐ விலை ஆதரவு</span>
+            </p>
+          </div>
+        </div>
       </div>
       <div class="top-actions">
+        <button class="btn btn-outline" type="button" data-back-button>Back</button>
+        <a id="farmerRegisterLink" href="/farmer-auth.html?mode=register" class="btn btn-outline" style="text-decoration:none;">Register</a>
+        <a href="/ai-suggestion.html" class="btn btn-outline" style="text-decoration:none;">AI Suggestion</a>
+        <a href="/post-listing.html" class="btn btn-outline" style="text-decoration:none;">Post Listing</a>
         <a href="/admin.html" class="btn btn-outline" style="text-decoration:none;">Admin</a>
+        <button id="farmerLogoutBtn" class="btn btn-outline" type="button" hidden>Logout</button>
         <button id="langToggle" class="btn btn-outline" type="button">தமிழ்</button>
       </div>
     </nav>
@@ -28,18 +47,20 @@
         <h2 data-i18n="heroTitle">உழவர் தான் நாட்டின் முதுகெலும்பு</h2>
         <p data-i18n="heroSub">Empowering Tamil Nadu farmers with fair pricing, buyer access, and real-time crop intelligence.</p>
         <div class="hero-cta">
+          <a class="btn" href="/farmer-registration.html">Farmer Registration</a>
+          <a class="btn" href="/ai-suggestion.html">AI Price Suggestion</a>
+          <a class="btn" href="/post-listing.html">Post Crop Listing</a>
           <a class="btn" href="#listingZone">View Crop Listings</a>
-          <a class="btn btn-outline" href="#registerZone">Register Farmer</a>
         </div>
       </div>
 
       <aside class="hero-aside">
-        <h3>What you can do here</h3>
+        <h3>Professional farmer operations</h3>
         <ul class="hero-points">
-          <li>Track live district and market prices</li>
-          <li>Connect farmers and buyers directly</li>
-          <li>Get AI-based selling suggestions</li>
-          <li>Post crop listings in minutes</li>
+          <li>Track verified live district and mandi prices</li>
+          <li>Connect farmers and buyers with direct WhatsApp flow</li>
+          <li>Use AI-based selling guidance with market context</li>
+          <li>Post and manage crop listings quickly</li>
         </ul>
       </aside>
     </div>
@@ -48,12 +69,14 @@
   <main class="container stack">
     <section class="grid cards-3" id="insightCards"></section>
 
-    <section class="card card-accent">
+    <section class="card card-accent food-carousel-section district-carousel-section">
       <div class="section-head">
         <h3 data-i18n="liveDistrictTitle">Live District Prices</h3>
         <span id="liveUpdateText" class="muted"></span>
       </div>
-      <div id="liveDistrictCards" class="grid cards-3"></div>
+      <div class="swiper district-carousel">
+        <div class="swiper-wrapper" id="liveDistrictCards"></div>
+      </div>
     </section>
 
     <section class="card">
@@ -65,54 +88,65 @@
       <div id="comparePanel" class="compare-panel"></div>
     </section>
 
-    <section class="card">
+    <section class="card tn-live-price-card">
+      <div class="section-head">
+        <h3 data-i18n="tnLiveTitle">Tamil Nadu Live Crop, Vegetable & Fruit Prices</h3>
+        <span id="tnLiveMeta" class="soft-pill">Live feed</span>
+      </div>
+      <form id="tnLiveFilterForm" class="filters tn-live-filters">
+        <input
+          id="tnLiveSearch"
+          name="q"
+          type="search"
+          data-i18n-placeholder="tnLiveSearch"
+          placeholder="Search crop, vegetable, fruit, district, city"
+        />
+        <select id="tnLiveCategory" name="category"></select>
+        <select id="tnLiveDistrict" name="district"></select>
+        <button class="btn btn-outline" type="submit" data-i18n="applyFilter">Apply</button>
+        <button class="btn btn-outline" id="tnLiveResetBtn" type="button" data-i18n="resetFilter">Reset</button>
+      </form>
+      <p id="tnLiveSummary" class="muted listing-summary">Loading Tamil Nadu live prices...</p>
+      <div class="tn-live-table-wrap">
+        <table class="tn-live-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>District</th>
+              <th>City</th>
+              <th>Market</th>
+              <th>Live Price</th>
+              <th>Day Range</th>
+              <th>Change</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="tnLiveRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card food-carousel-section">
       <div class="section-head">
         <h3 data-i18n="foodTitle">All Food Item Images</h3>
+        <span class="soft-pill">Auto-scrolling</span>
       </div>
-      <div id="foodItems" class="grid cards-3"></div>
-    </section>
-
-    <section class="grid cards-2" id="registerZone">
-      <article class="card">
-        <h3 data-i18n="registerTitle">Farmer Registration</h3>
-        <form id="farmerForm" class="form">
-          <input name="name" required data-i18n-placeholder="name" placeholder="Farmer Name" />
-          <input name="village" required data-i18n-placeholder="village" placeholder="Village" />
-          <input name="district" required data-i18n-placeholder="district" placeholder="District" />
-          <input name="phone" required data-i18n-placeholder="phone" placeholder="Phone Number" />
-          <select name="cropType" required id="cropTypeSelect"></select>
-          <input name="quantity" type="number" required data-i18n-placeholder="quantity" placeholder="Quantity (kg)" />
-          <input name="expectedPrice" type="number" step="0.1" required data-i18n-placeholder="expectedPrice" placeholder="Expected Price / kg" />
-          <button class="btn" type="submit" data-i18n="saveFarmer">Save Farmer</button>
-        </form>
-      </article>
-
-      <article class="card">
-        <h3 data-i18n="aiTitle">Own AI Best Price Suggestion</h3>
-        <form id="aiForm" class="form">
-          <select name="cropType" required id="aiCropSelect"></select>
-          <input name="district" required data-i18n-placeholder="district" placeholder="District" />
-          <input name="expectedPrice" type="number" step="0.1" required data-i18n-placeholder="expectedPrice" placeholder="Expected Price / kg" />
-          <input name="quantity" type="number" required data-i18n-placeholder="quantity" placeholder="Quantity (kg)" />
-          <button class="btn" type="submit" data-i18n="getSuggestion">Get Suggestion</button>
-        </form>
-        <div id="aiResult" class="result muted" data-i18n="aiHint">Enter crop details to get recommendation.</div>
-      </article>
+      <div class="swiper food-carousel">
+        <div class="swiper-wrapper" id="foodItems"></div>
+      </div>
     </section>
 
     <section class="card">
-      <h3 data-i18n="listingTitle">Post Crop Listing</h3>
-      <form id="listingForm" class="form grid-2">
-        <input name="farmerName" required data-i18n-placeholder="farmerName" placeholder="Farmer Name" />
-        <input name="phone" required data-i18n-placeholder="phone" placeholder="Phone Number" />
-        <input name="village" required data-i18n-placeholder="village" placeholder="Village" />
-        <input name="district" required data-i18n-placeholder="district" placeholder="District" />
-        <select name="cropType" required id="listingCropSelect"></select>
-        <input name="quantity" type="number" required data-i18n-placeholder="quantity" placeholder="Quantity (kg)" />
-        <input name="pricePerKg" type="number" step="0.1" required data-i18n-placeholder="marketPrice" placeholder="Price / kg" />
-        <input name="photoUrl" data-i18n-placeholder="photoUrl" placeholder="Photo URL (optional)" />
-        <button class="btn full" type="submit" data-i18n="postListing">Post Listing</button>
-      </form>
+      <div class="section-head">
+        <h3>Farmer Action Pages</h3>
+        <span class="soft-pill">Use separate pages</span>
+      </div>
+      <div class="grid cards-3">
+        <a class="btn page-action-link" href="/farmer-registration.html">Farmer Registration Page</a>
+        <a class="btn page-action-link" href="/ai-suggestion.html">AI Suggestion Page</a>
+        <a class="btn page-action-link" href="/post-listing.html">Post Listing Page</a>
+      </div>
     </section>
 
     <section class="card" id="listingZone">
@@ -120,7 +154,14 @@
         <h3 data-i18n="buyerTitle">Direct Buyer Connection</h3>
       </div>
       <form id="filterForm" class="filters">
-        <input name="district" data-i18n-placeholder="districtFilter" placeholder="Filter by District" />
+        <input
+          name="district"
+          id="filterDistrictInput"
+          list="filterDistrictOptions"
+          data-i18n-placeholder="districtFilter"
+          placeholder="Filter by District"
+        />
+        <datalist id="filterDistrictOptions"></datalist>
         <select name="cropType" id="filterCropSelect"></select>
         <input name="minPrice" type="number" step="0.1" data-i18n-placeholder="minPrice" placeholder="Min Price" />
         <input name="maxPrice" type="number" step="0.1" data-i18n-placeholder="maxPrice" placeholder="Max Price" />
@@ -130,6 +171,7 @@
         <button class="btn btn-outline" type="submit" data-i18n="applyFilter">Apply</button>
         <button class="btn btn-outline" id="filterResetBtn" type="button" data-i18n="resetFilter">Reset</button>
       </form>
+      <p id="districtCountHint" class="muted district-count-hint"></p>
       <p id="listingSummary" class="muted listing-summary">Showing listings...</p>
       <div id="listingCards" class="grid cards-3"></div>
     </section>
@@ -155,7 +197,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Uzhavar Bridge | Better farm pricing through direct connection and data.</p>
+      <p>Uzhavar Bridge Live | Professional digital infrastructure for farmer-first pricing.</p>
     </div>
   </footer>
 
@@ -202,6 +244,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="ui-effects.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

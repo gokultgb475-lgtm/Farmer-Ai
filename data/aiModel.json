@@ -1,20 +1,20 @@
 {
-  "version": 13,
+  "version": 15,
   "name": "Uzhavar AI Price Engine",
-  "trainingRuns": 10,
-  "updatedAt": "2026-02-25T03:47:14.324Z",
+  "trainingRuns": 11,
+  "updatedAt": "2026-03-02T18:13:39.231Z",
   "weights": {
-    "marketWeight": 0.8953846153846158,
-    "nearbyWeight": 0.10461538461538422,
+    "marketWeight": 0.9,
+    "nearbyWeight": 0.1,
     "trendWeight": 0.18,
     "demandWeight": 0.22,
     "bulkDiscountWeight": 0.03,
     "smallLotPremiumWeight": 0.04
   },
   "lastTraining": {
-    "expectedPrice": 13,
-    "actualSoldPrice": 30,
-    "errorRatio": 1.3077,
-    "at": "2026-02-25T03:47:14.324Z"
+    "expectedPrice": 90,
+    "actualSoldPrice": 125,
+    "errorRatio": 0.3889,
+    "at": "2026-03-02T18:13:37.056Z"
   }
 }

@@ -34,5 +34,68 @@
     "benefitEn": "Subsidy support for drip and sprinkler irrigation systems.",
     "benefitTa": "டிரிப் மற்றும் ஸ்பிரிங்க்லர் நீர்ப்பாசனத்திற்கு மானிய உதவி.",
     "link": "https://www.tn.gov.in/department/1"
+  },
+  {
+    "titleEn": "Pradhan Mantri Fasal Bima Yojana",
+    "titleTa": "பிரதான் மந்திரி பசல் பீமா யோஜனா",
+    "typeEn": "Insurance",
+    "typeTa": "காப்பீடு",
+    "benefitEn": "Crop insurance coverage for yield loss and weather risks.",
+    "benefitTa": "விளைச்சல் இழப்பு மற்றும் வானிலை அபாயங்களுக்கு பயிர் காப்பீடு.",
+    "link": "https://pmfby.gov.in/"
+  },
+  {
+    "titleEn": "Pradhan Mantri Krishi Sinchayee Yojana",
+    "titleTa": "பிரதான் மந்திரி கிரிஷி சிஞ்சாய் யோஜனா",
+    "typeEn": "Irrigation",
+    "typeTa": "நீர்ப்பாசனம்",
+    "benefitEn": "Support for efficient irrigation and better water use in farms.",
+    "benefitTa": "பயனுள்ள நீர்ப்பாசனம் மற்றும் நீர் சேமிப்பு பயிர் முறைகளுக்கு ஆதரவு.",
+    "link": "https://pmksy.gov.in/"
+  },
+  {
+    "titleEn": "Soil Health Card Scheme",
+    "titleTa": "மண் ஆரோக்கிய அட்டை திட்டம்",
+    "typeEn": "Soil Testing",
+    "typeTa": "மண் பரிசோதனை",
+    "benefitEn": "Soil test reports and nutrient guidance for balanced fertilizer use.",
+    "benefitTa": "மண் பரிசோதனை அறிக்கை மற்றும் சீரான உரம் பயன்படுத்த ஊட்டச்சத்து வழிகாட்டல்.",
+    "link": "https://soilhealth.dac.gov.in/"
+  },
+  {
+    "titleEn": "PM-KUSUM Solar Pump Support",
+    "titleTa": "PM-KUSUM சோலார் பம்ப் ஆதரவு",
+    "typeEn": "Energy Subsidy",
+    "typeTa": "மின்சாரம் மானியம்",
+    "benefitEn": "Financial support for solar pumps and decentralized solar power for farmers.",
+    "benefitTa": "சோலார் பம்ப் மற்றும் விவசாயிகளுக்கான சிதறிய சோலார் மின்சாரத்திற்கு நிதியுதவி.",
+    "link": "https://pmkusum.mnre.gov.in/"
+  },
+  {
+    "titleEn": "e-NAM National Agriculture Market",
+    "titleTa": "e-NAM தேசிய வேளாண் சந்தை",
+    "typeEn": "Market Access",
+    "typeTa": "சந்தை அணுகல்",
+    "benefitEn": "Online mandi platform for better price discovery and wider buyer reach.",
+    "benefitTa": "சிறந்த விலை அறிதல் மற்றும் பரந்த வாங்குபவர் அணுகலுக்கான ஆன்லைன் சந்தை தளம்.",
+    "link": "https://www.enam.gov.in/web/"
+  },
+  {
+    "titleEn": "Agriculture Infrastructure Fund",
+    "titleTa": "வேளாண் அடிக்கட்டமைப்பு நிதி",
+    "typeEn": "Infrastructure Loan",
+    "typeTa": "அடிக்கட்டமைப்பு கடன்",
+    "benefitEn": "Medium-long term financing for storage, processing and supply chain projects.",
+    "benefitTa": "சேமிப்பு, செயலாக்கம் மற்றும் விநியோக அமைப்பு திட்டங்களுக்கு நீண்டகால நிதி வசதி.",
+    "link": "https://agriinfra.dac.gov.in/"
+  },
+  {
+    "titleEn": "Mission for Integrated Development of Horticulture",
+    "titleTa": "ஒருங்கிணைந்த தோட்டக்கலை மேம்பாட்டு திட்டம்",
+    "typeEn": "Horticulture",
+    "typeTa": "தோட்டக்கலை",
+    "benefitEn": "Support for fruit, vegetable, spice and flower cultivation development.",
+    "benefitTa": "பழம், காய்கறி, மசாலா மற்றும் மலர் சாகுபடி மேம்பாட்டிற்கு ஆதரவு.",
+    "link": "https://midh.gov.in/"
   }
 ]

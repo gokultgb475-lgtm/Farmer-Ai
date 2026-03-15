@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer Login | Uzhavar Bridge Live</title>
+  <link rel="icon" type="image/svg+xml" href="/images/uzhavar-logo.svg" />
+  <link rel="shortcut icon" href="/images/uzhavar-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page auth-lite-page">
+  <main class="auth-lite-main">
+    <section class="auth-lite-shell" aria-label="Farmer account access">
+      <aside class="auth-lite-visual" aria-hidden="true">
+        <div class="auth-lite-visual-content">
+          <p>Professional Farmer Market Platform</p>
+          <h2>Uzhavar Bridge Live</h2>
+          <span>Live mandi intelligence, trusted buyer links, and better farmer income.</span>
+        </div>
+      </aside>
+
+      <section class="auth-lite-card">
+        <a href="/" class="auth-lite-brand" aria-label="Uzhavar Bridge Home">
+          <img src="/images/uzhavar-logo.svg" alt="Uzhavar Bridge logo" />
+          <span>Uzhavar Bridge Live</span>
+        </a>
+
+        <h1 id="authTitle" class="auth-lite-title">Sign in to Uzhavar Bridge Live</h1>
+        <p id="authSubtitle" class="auth-lite-subtitle">Login with email and password.</p>
+
+        <div class="auth-lite-tabs" role="tablist" aria-label="Farmer auth options">
+          <button class="auth-lite-tab is-active" type="button" data-auth-tab="login">Login</button>
+          <button class="auth-lite-tab" type="button" data-auth-tab="register">Sign Up</button>
+        </div>
+
+        <form id="loginAuthForm" class="form auth-lite-panel" data-auth-panel="login">
+          <input name="identifier" type="email" required placeholder="Email" autocomplete="email" />
+          <input name="password" type="password" required placeholder="Password" autocomplete="current-password" />
+          <button class="btn auth-lite-primary" type="submit">Sign in</button>
+        </form>
+
+        <form id="registerAuthForm" class="form auth-lite-panel" data-auth-panel="register" hidden>
+          <input name="name" required placeholder="Farmer Name" autocomplete="name" />
+          <input name="email" type="email" required placeholder="Email" autocomplete="email" />
+          <input name="phone" required placeholder="Mobile Number" autocomplete="tel" />
+          <input name="password" type="password" required placeholder="Create Password (min 6 chars)" autocomplete="new-password" />
+          <button class="btn auth-lite-primary" type="submit">Create account</button>
+        </form>
+
+        <div class="auth-lite-divider" aria-hidden="true">
+          <span>Or continue with</span>
+        </div>
+
+        <section class="auth-lite-provider-wrap" id="googleSignInBlock">
+          <div id="googleSignInBtn" class="google-signin-slot"></div>
+        </section>
+
+        <button id="googleFallbackBtn" class="btn auth-lite-provider-btn" type="button" hidden>Continue with Google account</button>
+
+        <p id="authSwitchText" class="auth-lite-switch muted">
+          Don't have an account?
+          <button class="auth-lite-switch-btn" type="button" data-auth-switch="register">Sign Up now</button>
+        </p>
+
+        <div id="authStatus" class="result muted">Use login or Google continue option.</div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="ui-effects.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

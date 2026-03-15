@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer Registration | Uzhavar Bridge Live</title>
+  <link rel="icon" type="image/svg+xml" href="/images/uzhavar-logo.svg" />
+  <link rel="shortcut icon" href="/images/uzhavar-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home-page tool-page">
+  <header class="hero">
+    <nav class="topbar container">
+      <div class="brand">
+        <div class="brand-display">
+          <a class="brand-logo-link" href="/" aria-label="Uzhavar Bridge Home">
+            <img src="/images/uzhavar-logo.svg" alt="Uzhavar Bridge logo" class="brand-logo" />
+          </a>
+          <div class="brand-copy">
+            <p class="brand-kicker">Uzhavar Bridge Live</p>
+            <h1>Farmer Registration</h1>
+            <p class="brand-tagline">
+              <span>Professional onboarding for farmer-first market access</span>
+              <span>விவசாயிகளுக்கான தொழில்முறை சந்தை இணைப்பு பதிவு</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-outline" type="button" data-back-button>Back</button>
+        <a href="/" class="btn btn-outline" style="text-decoration:none;">Home</a>
+        <a href="/farmer-auth.html" class="btn btn-outline" style="text-decoration:none;">Login</a>
+        <a href="/ai-suggestion.html" class="btn btn-outline" style="text-decoration:none;">AI Suggestion</a>
+        <a href="/post-listing.html" class="btn btn-outline" style="text-decoration:none;">Post Listing</a>
+      </div>
+    </nav>
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <p class="badge">Separate Form Page</p>
+        <h2>Create Verified Farmer Profile</h2>
+        <p>Register farmer details with crop and expected pricing to activate marketplace operations.</p>
+      </div>
+      <aside class="hero-aside">
+        <h3>Quick Actions</h3>
+        <ul class="hero-points">
+          <li>Save farmer profile</li>
+          <li>Enter crop and expected price</li>
+          <li>Use AI and listing pages from top buttons</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container stack">
+    <section class="card">
+      <h3>Farmer Registration</h3>
+      <form id="farmerFormPage" class="form">
+        <input name="name" required placeholder="Farmer Name" />
+        <input name="village" required placeholder="Village" />
+        <input name="district" required placeholder="District" />
+        <input name="phone" required placeholder="Phone Number" />
+        <select name="cropType" required id="farmerCropSelect"></select>
+        <input name="quantity" type="number" required placeholder="Quantity (kg)" />
+        <input name="expectedPrice" type="number" step="0.1" required placeholder="Expected Price / kg" />
+        <button class="btn" type="submit">Save Farmer</button>
+      </form>
+      <p id="farmerFormPageStatus" class="result muted">Submit the form to save a farmer profile.</p>
+    </section>
+  </main>
+
+  <script src="ui-effects.js"></script>
+  <script src="forms-pages.js"></script>
+</body>
+</html>
